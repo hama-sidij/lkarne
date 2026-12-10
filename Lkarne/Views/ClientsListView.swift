@@ -14,10 +14,10 @@ struct ClientsListView: View {
         let tries = clients.sorted { $0.nom.localizedStandardCompare($1.nom) == .orderedAscending }
         let texte = recherche.trimmingCharacters(in: .whitespaces)
         guard !texte.isEmpty else { return tries }
-        let chiffres = texte.filter(\.isNumber)
+        let chiffres = texte.chiffresLatins.filter(\.isNumber)
         return tries.filter { client in
             client.nom.localizedStandardContains(texte)
-                || (!chiffres.isEmpty && client.telephone.filter(\.isNumber).contains(chiffres))
+                || (!chiffres.isEmpty && client.telephone.chiffresLatins.filter(\.isNumber).contains(chiffres))
         }
     }
 

@@ -1,7 +1,7 @@
 # L'karne
 
 **L'karne** est le carnet de crédit des boutiques en Mauritanie.
-Le boutiquier y note ce que ses clients achètent à crédit (dettes) et ce qu'ils remboursent (paiements), à la place du cahier en papier. Les montants sont en ouguiyas (MRU) et l'interface est en français.
+Le boutiquier y note ce que ses clients achètent à crédit (dettes) et ce qu'ils remboursent (paiements), à la place du cahier en papier. Les montants sont en ouguiyas (MRU) et l'interface existe en **français** et en **arabe** (écriture de droite à gauche).
 
 Tout reste sur l'iPhone : pas de serveur, pas de compte, pas de connexion Internet nécessaire.
 
@@ -12,6 +12,7 @@ Tout reste sur l'iPhone : pas de serveur, pas de compte, pas de connexion Intern
 - **Fiche client** : grand solde coloré, boutons **Dette** et **Paiement**, boutons **Appeler** et **WhatsApp**, historique regroupé par jour.
 - **Ajout d'une dette ou d'un paiement** : grand montant, montants rapides (+100, +500, +1 000…), suggestions de note (Pain, Lait, Riz… ou Bankily, Masrvi, Sedad pour les paiements), date.
 - **Activité** : toutes les dettes et tous les paiements jour par jour, avec les totaux du jour et un filtre.
+- **Langue** : bouton 🌐 sur l'accueil pour choisir Français, العربية ou la langue du téléphone ; le changement est immédiat.
 - **Rappel** : message au client par WhatsApp (conversation ouverte directement) ou par la feuille de partage :
   « Salam Ahmed, votre solde à la boutique est de 2 350 MRU. Merci ! »
 
@@ -24,7 +25,8 @@ Tout reste sur l'iPhone : pas de serveur, pas de compte, pas de connexion Intern
 ```
 Lkarne/
 ├── LkarneApp.swift          Point d'entrée et conteneur SwiftData
-├── Models/                  Client, Mouvement, format MRU, données d'exemple
+├── Models/                  Client, Mouvement, format MRU, langue, données d'exemple
+├── Localizable.xcstrings    Traductions français → arabe
 ├── Views/                   Accueil, Clients, Activité, fiche client, feuilles d'ajout, composants
 └── Assets.xcassets          Icône et couleur d'accent
 Outils/GenererIcone.swift    Dessine l'icône de l'app (carnet + pièce au croissant et à l'étoile)

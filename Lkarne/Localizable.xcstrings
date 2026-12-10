@@ -1,0 +1,782 @@
+{
+  "sourceLanguage": "fr",
+  "strings": {
+    "%@ · %@": {
+      "shouldTranslate": false
+    },
+    "%lld clients à relancer": {
+      "localizations": {
+        "ar": {
+          "variations": {
+            "plural": {
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld زبائن للتذكير"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld زبونًا للتذكير"
+                }
+              },
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "زبون واحد للتذكير"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld زبون للتذكير"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "زبونان للتذكير"
+                }
+              },
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "لا يوجد زبائن للتذكير"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld client à relancer"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld clients à relancer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld sur %lld doivent de l'argent": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld من %2$lld عليهم ديون"
+          }
+        }
+      }
+    },
+    "+%@": {
+      "shouldTranslate": false
+    },
+    "0": {
+      "shouldTranslate": false
+    },
+    "Accueil": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الرئيسية"
+          }
+        }
+      }
+    },
+    "Activité": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النشاط"
+          }
+        }
+      }
+    },
+    "Activité récente": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آخر العمليات"
+          }
+        }
+      }
+    },
+    "Ajouter": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة"
+          }
+        }
+      }
+    },
+    "Ajouter un client": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة زبون"
+          }
+        }
+      }
+    },
+    "Ajoutez vos clients pour noter ce qu'ils achètent à crédit et ce qu'ils remboursent, comme dans votre cahier.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أضف زبائنك لتسجيل ما يأخذونه بالدَّين وما يسددونه، كما في دفترك."
+          }
+        }
+      }
+    },
+    "Annuler": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إلغاء"
+          }
+        }
+      }
+    },
+    "Appeler": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اتصال"
+          }
+        }
+      }
+    },
+    "Aucun client": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يوجد زبائن"
+          }
+        }
+      }
+    },
+    "Aucun client ne vous doit d'argent": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يوجد زبون مدين لك"
+          }
+        }
+      }
+    },
+    "Aucun paiement": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد دفعات"
+          }
+        }
+      }
+    },
+    "Aucune activité": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يوجد نشاط"
+          }
+        }
+      }
+    },
+    "Aucune dette": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد ديون"
+          }
+        }
+      }
+    },
+    "Aucune dette ni paiement pour l'instant. Utilisez les boutons ci-dessus.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا ديون ولا دفعات حتى الآن. استخدم الأزرار أعلاه."
+          }
+        }
+      }
+    },
+    "Aujourd'hui": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اليوم"
+          }
+        }
+      }
+    },
+    "Bankily": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بنكيلي"
+          }
+        }
+      }
+    },
+    "Chaque dette et chaque paiement noté dans une fiche client apparaîtra ici.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل دَين وكل دفعة تسجلها في صفحة زبون ستظهر هنا."
+          }
+        }
+      }
+    },
+    "Clients": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الزبائن"
+          }
+        }
+      }
+    },
+    "Date": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التاريخ"
+          }
+        }
+      }
+    },
+    "Dette": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دَين"
+          }
+        }
+      }
+    },
+    "Dettes": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الديون"
+          }
+        }
+      }
+    },
+    "Doit à la boutique": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عليه للدكان"
+          }
+        }
+      }
+    },
+    "Envoyer un rappel": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إرسال تذكير"
+          }
+        }
+      }
+    },
+    "Espèces": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نقدًا"
+          }
+        }
+      }
+    },
+    "Exemple : pain + lait": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مثال: خبز + حليب"
+          }
+        }
+      }
+    },
+    "Filtre": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تصفية"
+          }
+        }
+      }
+    },
+    "Gaz": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "غاز"
+          }
+        }
+      }
+    },
+    "Hier": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أمس"
+          }
+        }
+      }
+    },
+    "Huile": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "زيت"
+          }
+        }
+      }
+    },
+    "L'karne": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'karne"
+          }
+        }
+      }
+    },
+    "Lait": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حليب"
+          }
+        }
+      }
+    },
+    "Langue": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اللغة"
+          }
+        }
+      }
+    },
+    "Langue du téléphone": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لغة الهاتف"
+          }
+        }
+      }
+    },
+    "Les dettes et paiements apparaîtront ici.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ستظهر الديون والدفعات هنا."
+          }
+        }
+      }
+    },
+    "MRU": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أوقية"
+          }
+        }
+      }
+    },
+    "Masrvi": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مصرفي"
+          }
+        }
+      }
+    },
+    "Ne doit rien": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ليس عليه شيء"
+          }
+        }
+      }
+    },
+    "Nom du client": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اسم الزبون"
+          }
+        }
+      }
+    },
+    "Nom ou téléphone": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاسم أو الهاتف"
+          }
+        }
+      }
+    },
+    "Note (facultatif)": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ملاحظة (اختياري)"
+          }
+        }
+      }
+    },
+    "Nouveau client": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "زبون جديد"
+          }
+        }
+      }
+    },
+    "Nouveau paiement": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دفعة جديدة"
+          }
+        }
+      }
+    },
+    "Nouvelle dette": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دَين جديد"
+          }
+        }
+      }
+    },
+    "On vous doit": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لك عند الزبائن"
+          }
+        }
+      }
+    },
+    "Paiement": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دفعة"
+          }
+        }
+      }
+    },
+    "Paiements": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الدفعات"
+          }
+        }
+      }
+    },
+    "Pain": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خبز"
+          }
+        }
+      }
+    },
+    "Pas de téléphone": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بدون هاتف"
+          }
+        }
+      }
+    },
+    "Payé d'avance": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دفع مقدَّمًا"
+          }
+        }
+      }
+    },
+    "Personne ne vous doit d'argent pour l'instant.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا أحد مدين لك حاليًا."
+          }
+        }
+      }
+    },
+    "Plus gros débiteurs": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أكبر المدينين"
+          }
+        }
+      }
+    },
+    "Pris à crédit par %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أخذه %@ بالدَّين"
+          }
+        }
+      }
+    },
+    "Rappel pour %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تذكير لـ %@"
+          }
+        }
+      }
+    },
+    "Remboursé par %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سدَّده %@"
+          }
+        }
+      }
+    },
+    "Riz": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أرز"
+          }
+        }
+      }
+    },
+    "Récupéré ce mois-ci": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المحصَّل هذا الشهر"
+          }
+        }
+      }
+    },
+    "Salam %@, votre solde à la boutique est de %@. Merci !": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السلام عليكم %1$@، رصيدك في الدكان هو %2$@. شكرًا!"
+          }
+        }
+      }
+    },
+    "Savon": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صابون"
+          }
+        }
+      }
+    },
+    "Sedad": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سداد"
+          }
+        }
+      }
+    },
+    "Solde actuel : %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الرصيد الحالي: %@"
+          }
+        }
+      }
+    },
+    "Sucre": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سكر"
+          }
+        }
+      }
+    },
+    "Thé": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أتاي"
+          }
+        }
+      }
+    },
+    "Top %lld": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أكبر %lld"
+          }
+        }
+      }
+    },
+    "Total : %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المجموع: %@"
+          }
+        }
+      }
+    },
+    "Tout": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الكل"
+          }
+        }
+      }
+    },
+    "Téléphone (facultatif)": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الهاتف (اختياري)"
+          }
+        }
+      }
+    },
+    "Valider": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تأكيد"
+          }
+        }
+      }
+    },
+    "Valider %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تأكيد %@"
+          }
+        }
+      }
+    },
+    "WhatsApp": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "واتساب"
+          }
+        }
+      }
+    },
+    "−%@": {
+      "shouldTranslate": false
+    }
+  },
+  "version": "1.0"
+}

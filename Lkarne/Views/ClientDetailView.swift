@@ -48,7 +48,7 @@ struct ClientDetailView: View {
             }
         }
         .listSectionSpacing(.compact)
-        .navigationTitle(client.nom)
+        .navigationTitle(Text(verbatim: client.nom))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             // Rappel visible seulement si le client doit de l'argent
@@ -79,11 +79,11 @@ struct ClientDetailView: View {
             VStack(spacing: 8) {
                 Avatar(nom: client.nom, taille: 76)
                     .shadow(color: .black.opacity(0.12), radius: 8, y: 4)
-                Text(client.nom)
+                Text(verbatim: client.nom)
                     .font(.title2.weight(.bold))
                     .multilineTextAlignment(.center)
                 if !client.telephone.isEmpty {
-                    Text(client.telephone)
+                    Text(verbatim: client.telephone)
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
@@ -102,7 +102,7 @@ struct ClientDetailView: View {
 
             if !client.telephone.isEmpty {
                 HStack(spacing: 12) {
-                    if let appel = URL(string: "tel:\(client.telephone.filter(\.isNumber))") {
+                    if let appel = URL(string: "tel:\(client.telephone.chiffresLatins.filter(\.isNumber))") {
                         BoutonContact(titre: "Appeler", icone: "phone.fill", destination: appel)
                     }
                     if client.solde > 0, let whatsapp = lienWhatsApp {
@@ -142,7 +142,7 @@ struct ClientDetailView: View {
         .animation(.snappy, value: client.solde)
     }
 
-    private var libelleSolde: String {
+    private var libelleSolde: LocalizedStringKey {
         if client.solde > 0 { return "Doit à la boutique" }
         if client.solde < 0 { return "Payé d'avance" }
         return "Ne doit rien"
@@ -152,7 +152,7 @@ struct ClientDetailView: View {
 
     /// Message envoyé par WhatsApp, SMS… via la feuille de partage.
     private var messageRappel: String {
-        "Salam \(client.nom), votre solde à la boutique est de \(client.solde.mru). Merci !"
+        String.local("Salam \(client.nom), votre solde à la boutique est de \(client.solde.mru). Merci !")
     }
 
     /// Ouvre directement la conversation WhatsApp du client avec le rappel.
@@ -173,7 +173,7 @@ struct ClientDetailView: View {
 
 /// Gros bouton coloré de la fiche client.
 private struct BoutonAction: View {
-    let titre: String
+    let titre: LocalizedStringKey
     let icone: String
     let couleur: Color
     let action: () -> Void
@@ -194,7 +194,7 @@ private struct BoutonAction: View {
 
 /// Bouton secondaire pour appeler ou écrire au client.
 private struct BoutonContact: View {
-    let titre: String
+    let titre: LocalizedStringKey
     let icone: String
     let destination: URL
 

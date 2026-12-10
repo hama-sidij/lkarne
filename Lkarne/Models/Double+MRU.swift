@@ -1,13 +1,18 @@
 import Foundation
 
 extension Double {
-    /// Montant formaté en ouguiyas, par exemple « 2 350 MRU ».
+    /// Montant formaté en ouguiyas : « 2 350 MRU » en français, « 2 350 أوقية » en arabe.
     var mru: String {
-        let nombre = formatted(
+        "\(nombreMRU)\u{00A0}\(String.local("MRU"))"
+    }
+
+    /// Nombre seul, groupé par espaces dans les deux langues
+    /// (« 5.750 » se lirait 5,75 : on évite le point comme séparateur).
+    var nombreMRU: String {
+        formatted(
             .number
                 .precision(.fractionLength(0...2))
                 .locale(Locale(identifier: "fr_FR"))
         )
-        return "\(nombre)\u{00A0}MRU"
     }
 }

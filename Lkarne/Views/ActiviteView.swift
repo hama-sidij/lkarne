@@ -11,6 +11,15 @@ struct ActiviteView: View {
         case dettes = "Dettes"
         case paiements = "Paiements"
         var id: String { rawValue }
+
+        /// Libellé traduit du filtre.
+        var titre: LocalizedStringKey {
+            switch self {
+            case .tout: "Tout"
+            case .dettes: "Dettes"
+            case .paiements: "Paiements"
+            }
+        }
     }
 
     private var mouvementsFiltres: [Mouvement] {
@@ -56,7 +65,7 @@ struct ActiviteView: View {
             Section {
                 Picker("Filtre", selection: $filtre) {
                     ForEach(Filtre.allCases) { filtre in
-                        Text(filtre.rawValue).tag(filtre)
+                        Text(filtre.titre).tag(filtre)
                     }
                 }
                 .pickerStyle(.segmented)
@@ -83,10 +92,11 @@ struct ActiviteView: View {
         .listSectionSpacing(.compact)
         .overlay {
             if mouvementsFiltres.isEmpty {
-                ContentUnavailableView(
-                    filtre == .dettes ? "Aucune dette" : "Aucun paiement",
-                    systemImage: "line.3.horizontal.decrease.circle"
-                )
+                if filtre == .dettes {
+                    ContentUnavailableView("Aucune dette", systemImage: "line.3.horizontal.decrease.circle")
+                } else {
+                    ContentUnavailableView("Aucun paiement", systemImage: "line.3.horizontal.decrease.circle")
+                }
             }
         }
     }

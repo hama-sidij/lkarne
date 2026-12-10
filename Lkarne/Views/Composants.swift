@@ -20,7 +20,13 @@ extension Color {
 extension TypeMouvement {
     var couleur: Color { self == .dette ? .dette : .paiement }
     var icone: String { self == .dette ? "cart.fill" : "banknote.fill" }
-    var libelle: String { self == .dette ? "Dette" : "Paiement" }
+    /// Nom traduit : « Dette » / « Paiement ».
+    var libelle: String {
+        switch self {
+        case .dette: String.local("Dette")
+        case .paiement: String.local("Paiement")
+        }
+    }
 }
 
 extension Client {
@@ -29,7 +35,7 @@ extension Client {
 
     /// Numéro au format international pour WhatsApp (222 = Mauritanie).
     var numeroInternational: String? {
-        let chiffres = telephone.filter(\.isNumber)
+        let chiffres = telephone.chiffresLatins.filter(\.isNumber)
         guard !chiffres.isEmpty else { return nil }
         return chiffres.count == 8 ? "222" + chiffres : chiffres
     }
@@ -97,14 +103,21 @@ struct LigneClient: View {
                     .font(.body.weight(.semibold))
                     .foregroundStyle(.primary)
                     .lineLimit(1)
-                Text(client.telephone.isEmpty ? "Pas de téléphone" : client.telephone)
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
+                Group {
+                    if client.telephone.isEmpty {
+                        Text("Pas de téléphone")
+                    } else {
+                        Text(verbatim: client.telephone)
+                    }
+                }
+                .font(.footnote)
+                .foregroundStyle(.secondary)
             }
             Spacer(minLength: 8)
             PastilleSolde(solde: client.solde)
             if chevron {
-                Image(systemName: "chevron.right")
+                // « forward » : pointe vers la gauche en arabe
+                Image(systemName: "chevron.forward")
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(.tertiary)
             }
@@ -173,8 +186,8 @@ struct LigneMouvement: View {
 
 /// Titre de section avec un sous-titre facultatif.
 struct TitreSection: View {
-    let titre: String
-    var detail: String?
+    let titre: LocalizedStringKey
+    var detail: LocalizedStringKey?
 
     var body: some View {
         HStack(alignment: .firstTextBaseline) {
@@ -193,7 +206,7 @@ struct TitreSection: View {
 
 /// Petite carte de chiffre clé.
 struct TuileStat: View {
-    let titre: String
+    let titre: LocalizedStringKey
     let valeur: String
     let icone: String
     let couleur: Color
@@ -225,7 +238,7 @@ struct TuileStat: View {
 /// Message affiché dans une carte vide.
 struct CarteVide: View {
     let icone: String
-    let texte: String
+    let texte: LocalizedStringKey
 
     var body: some View {
         HStack(spacing: 12) {
@@ -265,9 +278,9 @@ extension Date {
     /// « Aujourd'hui », « Hier » ou la date complète.
     var libelleJour: String {
         let calendrier = Calendar.current
-        if calendrier.isDateInToday(self) { return "Aujourd'hui" }
-        if calendrier.isDateInYesterday(self) { return "Hier" }
-        let texte = formatted(.dateTime.weekday(.wide).day().month(.wide).locale(Locale(identifier: "fr_FR")))
+        if calendrier.isDateInToday(self) { return String.local("Aujourd'hui") }
+        if calendrier.isDateInYesterday(self) { return String.local("Hier") }
+        let texte = formatted(.dateTime.weekday(.wide).day().month(.wide).locale(.app))
         // Majuscule uniquement au début : « Mardi 8 décembre »
         return texte.prefix(1).uppercased() + texte.dropFirst()
     }

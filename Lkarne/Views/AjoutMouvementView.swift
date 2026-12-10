@@ -19,14 +19,18 @@ struct AjoutMouvementView: View {
 
     /// Suggestions de note selon le type de mouvement.
     private var suggestions: [String] {
-        type == .dette
-            ? ["Pain", "Lait", "Riz", "Sucre", "Thé", "Huile", "Gaz", "Savon"]
-            : ["Espèces", "Bankily", "Masrvi", "Sedad"]
+        switch type {
+        case .dette:
+            [String.local("Pain"), String.local("Lait"), String.local("Riz"), String.local("Sucre"),
+             String.local("Thé"), String.local("Huile"), String.local("Gaz"), String.local("Savon")]
+        case .paiement:
+            [String.local("Espèces"), String.local("Bankily"), String.local("Masrvi"), String.local("Sedad")]
+        }
     }
 
     /// Montant saisi (accepte la virgule et les espaces).
     private var montant: Double? {
-        let nettoye = montantTexte
+        let nettoye = montantTexte.chiffresLatins
             .replacingOccurrences(of: ",", with: ".")
             .filter { !$0.isWhitespace }
         return Double(nettoye)
@@ -47,7 +51,7 @@ struct AjoutMouvementView: View {
             }
             .scrollDismissesKeyboard(.interactively)
             .background(Color(.systemGroupedBackground))
-            .navigationTitle(type == .dette ? "Nouvelle dette" : "Nouveau paiement")
+            .navigationTitle(type == .dette ? Text("Nouvelle dette") : Text("Nouveau paiement"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -65,7 +69,7 @@ struct AjoutMouvementView: View {
 
     private var zoneMontant: some View {
         VStack(spacing: 14) {
-            Label(type == .dette ? "Pris à crédit par \(client.nom)" : "Remboursé par \(client.nom)", systemImage: type.icone)
+            Label(type == .dette ? "Pris à crédit par \(client.nom)" as LocalizedStringKey : "Remboursé par \(client.nom)", systemImage: type.icone)
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(type.couleur)
                 .padding(.horizontal, 14)
@@ -82,7 +86,7 @@ struct AjoutMouvementView: View {
                 .minimumScaleFactor(0.4)
                 .lineLimit(1)
 
-            Text("MRU · solde actuel \(client.solde.mru)")
+            Text("Solde actuel : \(client.solde.mru)")
                 .font(.footnote.weight(.medium))
                 .foregroundStyle(.secondary)
 
@@ -92,7 +96,7 @@ struct AjoutMouvementView: View {
                     Button {
                         ajouter(valeur)
                     } label: {
-                        Text("+\(valeur.formatted(.number.precision(.fractionLength(0)).locale(Locale(identifier: "fr_FR"))))")
+                        Text(verbatim: "+\(valeur.nombreMRU)")
                             .font(.subheadline.weight(.semibold).monospacedDigit())
                             .foregroundStyle(type.couleur)
                             .lineLimit(1)
@@ -128,7 +132,7 @@ struct AjoutMouvementView: View {
                 HStack(spacing: 8) {
                     ForEach(suggestions, id: \.self) { suggestion in
                         BoutonPuce(titre: suggestion, couleur: .secondary) {
-                            note = note.isEmpty ? suggestion : "\(note) + \(suggestion.lowercased())"
+                            note = note.isEmpty ? suggestion : "\(note) + \(suggestion.lowercased(with: .app))"
                         }
                     }
                 }
@@ -151,7 +155,13 @@ struct AjoutMouvementView: View {
 
     private var boutonValider: some View {
         Button(action: valider) {
-            Label(montantValide ? "Valider \(montant?.mru ?? "")" : "Valider", systemImage: "checkmark")
+            Group {
+                if montantValide, let montant {
+                    Label("Valider \(montant.mru)", systemImage: "checkmark")
+                } else {
+                    Label("Valider", systemImage: "checkmark")
+                }
+            }
                 .font(.headline)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 14)

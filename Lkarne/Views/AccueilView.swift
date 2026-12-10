@@ -5,6 +5,7 @@ import SwiftData
 struct AccueilView: View {
     @Query private var clients: [Client]
     @Query(sort: \Mouvement.date, order: .reverse) private var mouvements: [Mouvement]
+    @AppStorage(Langue.cleStockage) private var langue: Langue = .systeme
 
     /// Total de ce que les clients doivent (soldes positifs uniquement).
     private var totalDu: Double {
@@ -42,7 +43,7 @@ struct AccueilView: View {
                             couleur: .paiement
                         )
                         TuileStat(
-                            titre: clients.count > 1 ? "Clients" : "Client",
+                            titre: "Clients",
                             valeur: "\(clients.count)",
                             icone: "person.2.fill",
                             couleur: .indigo
@@ -61,6 +62,11 @@ struct AccueilView: View {
             .navigationTitle("L'karne")
             .navigationDestination(for: Client.self) { client in
                 ClientDetailView(client: client)
+            }
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) {
+                    menuLangue
+                }
             }
         }
     }
@@ -84,12 +90,13 @@ struct AccueilView: View {
                 .minimumScaleFactor(0.5)
                 .contentTransition(.numericText())
 
-            Label(
-                nombreDebiteurs == 0
-                    ? "Aucun client ne vous doit d'argent"
-                    : "\(nombreDebiteurs) client\(nombreDebiteurs > 1 ? "s" : "") à relancer",
-                systemImage: nombreDebiteurs == 0 ? "checkmark.seal.fill" : "bell.fill"
-            )
+            Group {
+                if nombreDebiteurs == 0 {
+                    Label("Aucun client ne vous doit d'argent", systemImage: "checkmark.seal.fill")
+                } else {
+                    Label("\(nombreDebiteurs) clients à relancer", systemImage: "bell.fill")
+                }
+            }
             .font(.footnote.weight(.semibold))
             .foregroundStyle(Color.lkVertFonce)
             .padding(.horizontal, 12)
@@ -115,6 +122,22 @@ struct AccueilView: View {
         .clipShape(.rect(cornerRadius: 26))
         .shadow(color: Color.lkVertFonce.opacity(0.3), radius: 16, y: 8)
         .padding(.top, 4)
+    }
+
+    /// Menu pour choisir la langue de l'app.
+    private var menuLangue: some View {
+        Menu {
+            Picker("Langue", selection: $langue) {
+                ForEach(Langue.allCases) { choix in
+                    Text(verbatim: choix.nom).tag(choix)
+                }
+            }
+        } label: {
+            Label("Langue", systemImage: "globe")
+        }
+        .onChange(of: langue) {
+            langue.appliquerAuSysteme()
+        }
     }
 
     private var sectionDebiteurs: some View {
