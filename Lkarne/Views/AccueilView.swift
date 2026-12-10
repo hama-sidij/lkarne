@@ -55,6 +55,8 @@ struct AccueilView: View {
                                 couleur: .accentColor
                             )
                         }
+                        // Les deux petites cartes gardent la même hauteur
+                        .fixedSize(horizontal: false, vertical: true)
                     }
                 }
                 .listRowBackground(Color.clear)
@@ -99,7 +101,7 @@ private struct CarteStat: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .padding()
         .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 16))
     }

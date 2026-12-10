@@ -143,7 +143,8 @@ struct LigneMouvement: View {
                 Text(mouvement.note.isEmpty ? (estDette ? "Dette" : "Paiement") : mouvement.note)
                     .font(.body)
                     .lineLimit(2)
-                Text(mouvement.date.formatted(date: .abbreviated, time: .shortened))
+                // Format lié à la langue de l'app (24 h, en français)
+                Text(mouvement.date, format: .dateTime.day().month(.abbreviated).year().hour().minute())
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
