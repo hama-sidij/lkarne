@@ -57,9 +57,9 @@ struct BienvenueView: View {
                     Atout(icone: "message.fill", couleur: .green,
                           titre: "Relancez sur WhatsApp",
                           texte: "Envoyez un rappel ou le relevé PDF au client.")
-                    Atout(icone: "icloud.fill", couleur: .blue,
+                    Atout(icone: "lock.shield.fill", couleur: .blue,
                           titre: "Ne perdez rien",
-                          texte: "Sauvegardez le carnet dans iCloud Drive et restaurez-le sur un autre téléphone.")
+                          texte: "Gardez une copie du carnet et restaurez-la sur un autre téléphone.")
                 }
                 .padding(20)
                 .frame(maxWidth: .infinity, alignment: .leading)

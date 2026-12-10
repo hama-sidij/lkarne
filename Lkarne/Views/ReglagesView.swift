@@ -1,7 +1,8 @@
 import SwiftUI
 import SwiftData
+import UniformTypeIdentifiers
 
-/// Onglet Réglages : boutique, sauvegarde iCloud, exports et langue.
+/// Onglet Réglages : boutique, sauvegarde, exports et langue.
 struct ReglagesView: View {
     @Environment(\.modelContext) private var contexte
     @Query private var clients: [Client]
@@ -12,9 +13,6 @@ struct ReglagesView: View {
     @AppStorage(Boutique.cleDerniereSauvegarde) private var derniereSauvegarde: Double = 0
     @AppStorage(Langue.cleStockage) private var langue: Langue = .systeme
 
-    // Sauvegarde dans iCloud Drive
-    @State private var documentSauvegarde: DocumentExport?
-    @State private var choixDossierOuvert = false
     // Restauration
     @State private var choixFichierOuvert = false
     @State private var sauvegardeARestaurer: Sauvegarde?
@@ -32,20 +30,6 @@ struct ReglagesView: View {
                 sectionAPropos
             }
             .navigationTitle("Réglages")
-            // Enregistrer la sauvegarde là où l'utilisateur veut (iCloud Drive conseillé)
-            .fileExporter(
-                isPresented: $choixDossierOuvert,
-                document: documentSauvegarde,
-                contentType: .json,
-                defaultFilename: FichierExport.nom("Lkarne-" + String.local("sauvegarde"), extension: "json")
-            ) { resultat in
-                switch resultat {
-                case .success:
-                    sauvegardeReussie()
-                case .failure(let erreur):
-                    message = Message(titre: String.local("Sauvegarde impossible"), texte: erreur.localizedDescription)
-                }
-            }
             // Choisir un fichier de sauvegarde à restaurer
             .fileImporter(isPresented: $choixFichierOuvert, allowedContentTypes: [.json]) { resultat in
                 ouvrir(resultat)
@@ -130,16 +114,9 @@ struct ReglagesView: View {
             etatSauvegarde
 
             Button {
-                documentSauvegarde = try? DocumentExport(donnees: donneesSauvegarde())
-                choixDossierOuvert = documentSauvegarde != nil
-            } label: {
-                LigneAction(titre: "Enregistrer dans iCloud Drive", icone: "icloud.and.arrow.up.fill", couleur: .blue)
-            }
-
-            Button {
                 envoyerSauvegarde()
             } label: {
-                LigneAction(titre: "Envoyer une copie", detail: "WhatsApp, e-mail…", icone: "paperplane.fill", couleur: .teal)
+                LigneAction(titre: "Envoyer une copie", detail: "WhatsApp, e-mail…", icone: "paperplane.fill", couleur: .blue)
             }
 
             Button {
@@ -150,7 +127,7 @@ struct ReglagesView: View {
         } header: {
             Text("Sauvegarde")
         } footer: {
-            Text("Choisissez iCloud Drive : si le téléphone est perdu ou cassé, vous retrouverez le fichier sur le nouveau et vous le restaurerez ici.")
+            Text("Envoyez-vous la copie sur WhatsApp ou par e-mail : si le téléphone est perdu ou cassé, ouvrez-la sur le nouveau et restaurez-la ici.")
         }
     }
 
@@ -159,7 +136,7 @@ struct ReglagesView: View {
         let date = derniereSauvegarde > 0 ? Date(timeIntervalSince1970: derniereSauvegarde) : nil
         let aJour = date.map { Date.now.timeIntervalSince($0) < 7 * 24 * 3600 } ?? false
         return HStack(spacing: 14) {
-            Image(systemName: aJour ? "checkmark.icloud.fill" : "exclamationmark.icloud.fill")
+            Image(systemName: aJour ? "checkmark.shield.fill" : "exclamationmark.triangle.fill")
                 .font(.title2)
                 .foregroundStyle(aJour ? Color.paiement : Color.orange)
                 .frame(width: 34)
@@ -220,7 +197,7 @@ struct ReglagesView: View {
                 Label { Text("Version") } icon: { IconeReglage(nom: "info", couleur: .gray) }
             }
         } footer: {
-            Text("Vos données restent sur votre téléphone. Elles sont aussi incluses dans la sauvegarde iCloud de l'iPhone si elle est activée.")
+            Text("Vos données restent sur votre téléphone.")
         }
     }
 

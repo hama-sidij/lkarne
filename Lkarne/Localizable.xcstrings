@@ -364,16 +364,6 @@
         }
       }
     },
-    "Choisissez iCloud Drive : si le téléphone est perdu ou cassé, vous retrouverez le fichier sur le nouveau et vous le restaurerez ici.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "اختر iCloud Drive: إذا ضاع الهاتف أو انكسر، ستجد الملف على الهاتف الجديد وتسترجعه من هنا."
-          }
-        }
-      }
-    },
     "Client": {
       "localizations": {
         "ar": {
@@ -494,16 +484,6 @@
         }
       }
     },
-    "Enregistrer dans iCloud Drive": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "حفظ في iCloud Drive"
-          }
-        }
-      }
-    },
     "Envoyer une copie": {
       "localizations": {
         "ar": {
@@ -520,6 +500,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "أرسل تذكيرًا أو كشف الحساب PDF إلى الزبون."
+          }
+        }
+      }
+    },
+    "Envoyez-vous la copie sur WhatsApp ou par e-mail : si le téléphone est perdu ou cassé, ouvrez-la sur le nouveau et restaurez-la ici.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أرسل النسخة لنفسك عبر واتساب أو البريد الإلكتروني: إذا ضاع الهاتف أو انكسر، افتحها على الهاتف الجديد واسترجعها من هنا."
+          }
+        }
+      }
+    },
+    "Envoyez-vous une copie, au cas où le téléphone casse.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أرسل لنفسك نسخة، تحسّبًا لانكسار الهاتف."
           }
         }
       }
@@ -610,6 +610,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "احتفظ بهذا الملف: يمكّنك من استرجاع كل شيء على هاتف آخر."
+          }
+        }
+      }
+    },
+    "Gardez une copie du carnet et restaurez-la sur un autre téléphone.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "احتفظ بنسخة من الدفتر واسترجعها على هاتف آخر."
           }
         }
       }
@@ -1214,16 +1224,6 @@
         }
       }
     },
-    "Sauvegardez le carnet dans iCloud Drive et restaurez-le sur un autre téléphone.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "احفظ الدفتر في iCloud Drive واسترجعه على هاتف آخر."
-          }
-        }
-      }
-    },
     "Sauvegardez votre carnet": {
       "localizations": {
         "ar": {
@@ -1394,16 +1394,6 @@
         }
       }
     },
-    "Une copie dans iCloud Drive, au cas où le téléphone casse.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "نسخة في iCloud Drive، تحسّبًا لانكسار الهاتف."
-          }
-        }
-      }
-    },
     "Valider": {
       "localizations": {
         "ar": {
@@ -1434,12 +1424,12 @@
         }
       }
     },
-    "Vos données restent sur votre téléphone. Elles sont aussi incluses dans la sauvegarde iCloud de l'iPhone si elle est activée.": {
+    "Vos données restent sur votre téléphone.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "بياناتك تبقى على هاتفك، وتُضمَّن أيضًا في نسخة iCloud الاحتياطية للآيفون إذا كانت مفعّلة."
+            "value": "بياناتك تبقى على هاتفك."
           }
         }
       }

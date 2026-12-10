@@ -136,7 +136,7 @@ struct AccueilView: View {
     private var rappelSauvegarde: some View {
         Button(action: ouvrirReglages) {
             HStack(spacing: 14) {
-                Image(systemName: "exclamationmark.icloud.fill")
+                Image(systemName: "exclamationmark.triangle.fill")
                     .font(.title2)
                     .foregroundStyle(.white)
                     .frame(width: 44, height: 44)
@@ -145,7 +145,7 @@ struct AccueilView: View {
                     Text("Sauvegardez votre carnet")
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.primary)
-                    Text("Une copie dans iCloud Drive, au cas où le téléphone casse.")
+                    Text("Envoyez-vous une copie, au cas où le téléphone casse.")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.leading)

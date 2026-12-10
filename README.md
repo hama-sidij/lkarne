@@ -15,7 +15,7 @@ Tout reste sur l'iPhone : pas de serveur, pas de compte, pas de connexion Intern
 - **Bienvenue** : au premier lancement, choix de la langue et du nom de la boutique.
 - **Relevé PDF par client** : bouton « Relevé » de la fiche, tableau daté avec le solde ligne par ligne, à envoyer sur WhatsApp.
 - **Réglages** : nom et téléphone de la boutique (affichés sur les PDF), langue (Français, العربية ou celle du téléphone, changement immédiat).
-- **Sauvegarde** : copie complète du carnet enregistrée dans iCloud Drive (ou envoyée par WhatsApp, e-mail…), restauration sur un autre téléphone, rappel sur l'accueil après 7 jours sans sauvegarde.
+- **Sauvegarde** : copie complète du carnet envoyée par WhatsApp, e-mail…, restauration sur un autre téléphone, rappel sur l'accueil après 7 jours sans sauvegarde.
 - **Exports** : tableau Excel (CSV) de toutes les opérations et rapport PDF de tous les clients.
 - **Rappel** : message au client par WhatsApp (conversation ouverte directement) ou par la feuille de partage :
   « Salam Ahmed, votre solde à la boutique est de 2 350 MRU. Merci ! »
