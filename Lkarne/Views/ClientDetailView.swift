@@ -9,6 +9,9 @@ struct ClientDetailView: View {
 
     /// Type de mouvement en cours d'ajout (ouvre la feuille).
     @State private var typeAjout: TypeMouvement?
+    @State private var modificationOuverte = false
+
+    private var fournisseur: Bool { client.estFournisseur }
 
     /// Historique regroupé par jour, du plus récent au plus ancien.
     private var jours: [(jour: Date, mouvements: [Mouvement])] {
@@ -29,7 +32,7 @@ struct ClientDetailView: View {
 
             if client.mouvements.isEmpty {
                 Section {
-                    CarteVide(icone: "text.book.closed", texte: "Aucune dette ni paiement pour l'instant. Utilisez les boutons ci-dessus.")
+                    CarteVide(icone: "text.book.closed", texte: fournisseur ? "Aucun achat ni paiement pour l'instant. Utilisez les boutons ci-dessus." : "Aucune dette ni paiement pour l'instant. Utilisez les boutons ci-dessus.")
                 }
                 .listRowBackground(Color.clear)
                 .listRowInsets(EdgeInsets())
@@ -53,14 +56,16 @@ struct ClientDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
-                Button(action: envoyerReleve) {
-                    Label("Relevé PDF", systemImage: "doc.text")
+                Button("Modifier") {
+                    modificationOuverte = true
                 }
-                .disabled(client.mouvements.isEmpty)
             }
         }
         .sheet(item: $typeAjout) { type in
             AjoutMouvementView(client: client, type: type)
+        }
+        .sheet(isPresented: $modificationOuverte) {
+            AjoutClientView(client: client)
         }
         // Petite vibration quand un mouvement est ajouté
         .sensoryFeedback(trigger: client.mouvements.count) { ancien, nouveau in
@@ -87,8 +92,12 @@ struct ClientDetailView: View {
 
             carteSolde
 
+            if !fournisseur && client.plafond > 0 {
+                cartePlafond
+            }
+
             HStack(spacing: 12) {
-                BoutonAction(titre: "Dette", icone: "plus", couleur: .dette) {
+                BoutonAction(titre: fournisseur ? "Achat" : "Dette", icone: "plus", couleur: .dette) {
                     typeAjout = .dette
                 }
                 BoutonAction(titre: "Paiement", icone: "minus", couleur: .paiement) {
@@ -102,15 +111,17 @@ struct ClientDetailView: View {
                 BoutonRaccourci(titre: "Appeler", icone: "phone.fill", actif: appel != nil) {
                     if let appel { ouvrirURL(appel) }
                 }
-                BoutonRaccourci(titre: "WhatsApp", icone: "message.fill", actif: client.solde > 0 && lienWhatsApp != nil) {
+                BoutonRaccourci(titre: "WhatsApp", icone: "message.fill", actif: lienWhatsApp != nil && (fournisseur || client.solde > 0)) {
                     if let lienWhatsApp { ouvrirURL(lienWhatsApp) }
                 }
                 BoutonRaccourci(titre: "Relevé", icone: "doc.text.fill", actif: !client.mouvements.isEmpty, action: envoyerReleve)
-                ShareLink(item: messageRappel, preview: SharePreview(Text("Rappel pour \(client.nom)"))) {
-                    ContenuRaccourci(titre: "Rappel", icone: "bell.fill", actif: client.solde > 0)
+                if !fournisseur {
+                    ShareLink(item: messageRappel, preview: SharePreview(Text("Rappel pour \(client.nom)"))) {
+                        ContenuRaccourci(titre: "Rappel", icone: "bell.fill", actif: client.solde > 0)
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(client.solde <= 0)
                 }
-                .buttonStyle(.plain)
-                .disabled(client.solde <= 0)
             }
         }
         .frame(maxWidth: .infinity)
@@ -144,7 +155,42 @@ struct ClientDetailView: View {
         .animation(.snappy, value: client.solde)
     }
 
+    /// Jauge du plafond de crédit : vert, orange à 80 %, rouge au-delà.
+    private var cartePlafond: some View {
+        let ratio = client.solde / client.plafond
+        let couleur: Color = ratio > 1 ? .dette : (ratio >= 0.8 ? .orange : .paiement)
+        return VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Label("Plafond : \(client.plafond.mru)", systemImage: "gauge.with.needle")
+                    .font(.subheadline.weight(.semibold))
+                Spacer()
+                Text(verbatim: "\(Int((max(ratio, 0) * 100).rounded())) %")
+                    .font(.subheadline.weight(.bold).monospacedDigit())
+                    .foregroundStyle(couleur)
+            }
+            ProgressView(value: min(max(ratio, 0), 1))
+                .tint(couleur)
+            Group {
+                if ratio > 1 {
+                    Text("Dépasse le plafond de \((client.solde - client.plafond).mru)")
+                } else {
+                    Text("Peut encore prendre \((client.plafond - max(client.solde, 0)).mru)")
+                }
+            }
+            .font(.footnote.weight(.medium))
+            .foregroundStyle(ratio > 1 ? Color.dette : Color.secondary)
+        }
+        .padding(16)
+        .background(Color.fondCarte, in: .rect(cornerRadius: 20))
+        .onTapGesture { modificationOuverte = true }
+    }
+
     private var libelleSolde: LocalizedStringKey {
+        if fournisseur {
+            if client.solde > 0 { return "Vous lui devez" }
+            if client.solde < 0 { return "Avance payée" }
+            return "Vous ne lui devez rien"
+        }
         if client.solde > 0 { return "Doit à la boutique" }
         if client.solde < 0 { return "Payé d'avance" }
         return "Ne doit rien"
@@ -161,7 +207,10 @@ struct ClientDetailView: View {
     private var lienWhatsApp: URL? {
         guard let numero = client.numeroInternational else { return nil }
         var composants = URLComponents(string: "https://wa.me/\(numero)")
-        composants?.queryItems = [URLQueryItem(name: "text", value: messageRappel)]
+        // Pour un fournisseur : simple ouverture de la conversation
+        if !fournisseur {
+            composants?.queryItems = [URLQueryItem(name: "text", value: messageRappel)]
+        }
         return composants?.url
     }
 

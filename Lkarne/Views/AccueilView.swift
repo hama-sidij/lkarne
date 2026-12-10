@@ -3,12 +3,33 @@ import SwiftData
 
 /// Onglet Accueil : chiffres clés, plus gros débiteurs et activité récente.
 struct AccueilView: View {
-    @Query private var clients: [Client]
-    @Query(sort: \Mouvement.date, order: .reverse) private var mouvements: [Mouvement]
+    @Query private var tous: [Client]
+    @Query(sort: \Mouvement.date, order: .reverse) private var tousMouvements: [Mouvement]
     @AppStorage(Boutique.cleNom) private var nomBoutique = ""
     @AppStorage(Boutique.cleDerniereSauvegarde) private var derniereSauvegarde: Double = 0
     /// Ouvre l'onglet Réglages (rappel de sauvegarde).
     var ouvrirReglages: () -> Void = {}
+    /// Ouvre le carnet des fournisseurs.
+    var ouvrirFournisseurs: () -> Void = {}
+
+    /// Les clients seulement (les fournisseurs ont leur propre carnet).
+    private var clients: [Client] {
+        tous.filter { !$0.estFournisseur }
+    }
+
+    /// Dettes et paiements des clients seulement.
+    private var mouvements: [Mouvement] {
+        tousMouvements.filter { $0.client?.estFournisseur != true }
+    }
+
+    /// Ce que la boutique doit à ses fournisseurs.
+    private var duAuxFournisseurs: Double {
+        tous.filter(\.estFournisseur).map(\.solde).filter { $0 > 0 }.reduce(0, +)
+    }
+
+    private var nombreHorsPlafond: Int {
+        clients.filter(\.depassePlafond).count
+    }
 
     /// Rappel affiché s'il y a des données et pas de sauvegarde depuis une semaine.
     private var sauvegardeEnRetard: Bool {
@@ -64,6 +85,35 @@ struct AccueilView: View {
                     }
                     // Les deux tuiles gardent la même hauteur
                     .fixedSize(horizontal: false, vertical: true)
+
+                    if nombreHorsPlafond > 0 || duAuxFournisseurs > 0 {
+                        VStack(spacing: 0) {
+                            if nombreHorsPlafond > 0 {
+                                LigneAlerte(
+                                    icone: "gauge.with.needle.fill",
+                                    couleur: .dette,
+                                    titre: "Au-dessus du plafond : \(nombreHorsPlafond)",
+                                    detail: "Ne leur donnez plus de crédit avant un paiement."
+                                )
+                            }
+                            if nombreHorsPlafond > 0 && duAuxFournisseurs > 0 {
+                                Divider().padding(.leading, 72)
+                            }
+                            if duAuxFournisseurs > 0 {
+                                Button(action: ouvrirFournisseurs) {
+                                    LigneAlerte(
+                                        icone: "shippingbox.fill",
+                                        couleur: .orange,
+                                        titre: "Vous devez \(duAuxFournisseurs.mru)",
+                                        detail: "À vos fournisseurs",
+                                        chevron: true
+                                    )
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+                        .background(Color.fondCarte, in: .rect(cornerRadius: 20))
+                    }
 
                     sectionDebiteurs
                     sectionActivite
@@ -216,6 +266,42 @@ struct AccueilView: View {
                 .background(Color.fondCarte, in: .rect(cornerRadius: 20))
             }
         }
+    }
+}
+
+/// Ligne d'alerte de l'accueil (plafonds dépassés, fournisseurs à payer).
+private struct LigneAlerte: View {
+    let icone: String
+    let couleur: Color
+    let titre: LocalizedStringKey
+    let detail: LocalizedStringKey
+    var chevron = false
+
+    var body: some View {
+        HStack(spacing: 14) {
+            Image(systemName: icone)
+                .font(.title3)
+                .foregroundStyle(.white)
+                .frame(width: 44, height: 44)
+                .background(couleur.gradient, in: .rect(cornerRadius: 12))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(titre)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.primary)
+                Text(detail)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            .multilineTextAlignment(.leading)
+            Spacer(minLength: 0)
+            if chevron {
+                Image(systemName: "chevron.forward")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+            }
+        }
+        .padding(14)
+        .contentShape(.rect)
     }
 }
 

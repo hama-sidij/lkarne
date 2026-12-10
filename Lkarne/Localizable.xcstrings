@@ -4,6 +4,16 @@
     "%@ · %@": {
       "shouldTranslate": false
     },
+    "%lld au-dessus du plafond": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فوق السقف: %lld"
+          }
+        }
+      }
+    },
     "%lld clients ont été récupérés.": {
       "localizations": {
         "ar": {
@@ -114,6 +124,26 @@
         }
       }
     },
+    "Achat": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شراء"
+          }
+        }
+      }
+    },
+    "Acheté à crédit chez %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شراء بالدين من %@"
+          }
+        }
+      }
+    },
     "Activité": {
       "localizations": {
         "ar": {
@@ -150,6 +180,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "إضافة زبون"
+          }
+        }
+      }
+    },
+    "Ajouter un fournisseur": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة مورّد"
           }
         }
       }
@@ -194,6 +234,36 @@
         }
       }
     },
+    "Au-dessus du plafond : %lld": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فوق السقف: %lld"
+          }
+        }
+      }
+    },
+    "Aucun": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بلا حد"
+          }
+        }
+      }
+    },
+    "Aucun achat ni paiement pour l'instant. Utilisez les boutons ci-dessus.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد مشتريات ولا دفعات حتى الآن. استعمل الأزرار أعلاه."
+          }
+        }
+      }
+    },
     "Aucun client": {
       "localizations": {
         "ar": {
@@ -210,6 +280,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "لا يوجد زبون مدين لك"
+          }
+        }
+      }
+    },
+    "Aucun fournisseur": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يوجد موردون"
           }
         }
       }
@@ -284,6 +364,26 @@
         }
       }
     },
+    "Avance payée": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دفعة مقدّمة"
+          }
+        }
+      }
+    },
+    "Avec cette dette, %@ devra %@, plus que son plafond de %@.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بهذا الدين سيصبح على %1$@ مبلغ %2$@، أكثر من سقفه %3$@."
+          }
+        }
+      }
+    },
     "Bankily": {
       "localizations": {
         "ar": {
@@ -310,6 +410,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "الدكان"
+          }
+        }
+      }
+    },
+    "Carnet": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الدفتر"
           }
         }
       }
@@ -474,12 +584,32 @@
         }
       }
     },
+    "Dépasse le plafond de %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتجاوز السقف %@"
+          }
+        }
+      }
+    },
     "Détail": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "التفاصيل"
+          }
+        }
+      }
+    },
+    "Enregistrer": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حفظ"
           }
         }
       }
@@ -604,6 +734,26 @@
         }
       }
     },
+    "Fournisseur": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مورّد"
+          }
+        }
+      }
+    },
+    "Fournisseurs": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الموردون"
+          }
+        }
+      }
+    },
     "Gardez ce fichier : il permet de tout retrouver sur un autre téléphone.": {
       "localizations": {
         "ar": {
@@ -714,6 +864,16 @@
         }
       }
     },
+    "Le maximum que ce client peut devoir. L'app vous prévient avant de le dépasser. Laissez vide pour ne pas limiter.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أقصى مبلغ يمكن أن يكون على هذا الزبون. سينبّهك التطبيق قبل تجاوزه. اتركه فارغًا لعدم التحديد."
+          }
+        }
+      }
+    },
     "Les dettes et paiements apparaîtront ici.": {
       "localizations": {
         "ar": {
@@ -754,6 +914,16 @@
         }
       }
     },
+    "Modifier": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعديل"
+          }
+        }
+      }
+    },
     "Montant (MRU)": {
       "localizations": {
         "ar": {
@@ -770,6 +940,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "ليس عليه شيء"
+          }
+        }
+      }
+    },
+    "Ne leur donnez plus de crédit avant un paiement.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا تعطهم دينًا جديدًا قبل أن يدفعوا."
           }
         }
       }
@@ -814,6 +994,16 @@
         }
       }
     },
+    "Nom du fournisseur": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اسم المورّد"
+          }
+        }
+      }
+    },
     "Nom ou téléphone": {
       "localizations": {
         "ar": {
@@ -854,6 +1044,16 @@
         }
       }
     },
+    "Notez ici ce que vous achetez à crédit chez vos grossistes et ce que vous leur remboursez.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سجّل هنا ما تشتريه بالدين من تجار الجملة وما تدفعه لهم."
+          }
+        }
+      }
+    },
     "Nouveau client": {
       "localizations": {
         "ar": {
@@ -864,12 +1064,32 @@
         }
       }
     },
+    "Nouveau fournisseur": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مورّد جديد"
+          }
+        }
+      }
+    },
     "Nouveau paiement": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "دفعة جديدة"
+          }
+        }
+      }
+    },
+    "Nouvel achat": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شراء جديد"
           }
         }
       }
@@ -964,6 +1184,16 @@
         }
       }
     },
+    "Payé à %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دُفع إلى %@"
+          }
+        }
+      }
+    },
     "Pensez à sauvegarder": {
       "localizations": {
         "ar": {
@@ -980,6 +1210,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "لا أحد مدين لك حاليًا."
+          }
+        }
+      }
+    },
+    "Peut encore prendre %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يمكنه أن يأخذ بعد %@"
+          }
+        }
+      }
+    },
+    "Plafond : %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السقف: %@"
+          }
+        }
+      }
+    },
+    "Plafond de crédit": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سقف الدين"
+          }
+        }
+      }
+    },
+    "Plafond dépassé": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم تجاوز السقف"
           }
         }
       }
@@ -1070,16 +1340,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "كشف"
-          }
-        }
-      }
-    },
-    "Relevé PDF": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "كشف PDF"
           }
         }
       }
@@ -1324,6 +1584,16 @@
         }
       }
     },
+    "Total des achats": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مجموع المشتريات"
+          }
+        }
+      }
+    },
     "Total des dettes": {
       "localizations": {
         "ar": {
@@ -1414,6 +1684,16 @@
         }
       }
     },
+    "Valider quand même": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تأكيد رغم ذلك"
+          }
+        }
+      }
+    },
     "Version": {
       "localizations": {
         "ar": {
@@ -1430,6 +1710,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "بياناتك تبقى على هاتفك."
+          }
+        }
+      }
+    },
+    "Vous devez %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عليك %@"
+          }
+        }
+      }
+    },
+    "Vous lui devez": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عليك له"
+          }
+        }
+      }
+    },
+    "Vous ne lui devez rien": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ليس عليك له شيء"
           }
         }
       }
@@ -1462,6 +1772,26 @@
     },
     "sauvegarde": {
       "shouldTranslate": false
+    },
+    "À %lld fournisseurs sur %lld": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لـ %1$lld من أصل %2$lld موردين"
+          }
+        }
+      }
+    },
+    "À vos fournisseurs": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لمورّديك"
+          }
+        }
+      }
     },
     "Édité le %@": {
       "localizations": {

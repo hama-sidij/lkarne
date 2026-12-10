@@ -17,6 +17,10 @@ struct Sauvegarde: Codable {
         var nom: String
         var telephone: String
         var dateCreation: Date
+        /// Plafond de crédit en MRU (absent ou 0 = pas de limite).
+        var plafond: Double?
+        /// Vrai pour un fournisseur (absent = client).
+        var fournisseur: Bool?
         var mouvements: [MouvementSauvegarde]
     }
 
@@ -56,6 +60,8 @@ extension Sauvegarde {
                     nom: client.nom,
                     telephone: client.telephone,
                     dateCreation: client.dateCreation,
+                    plafond: client.plafond,
+                    fournisseur: client.estFournisseur,
                     mouvements: client.mouvements
                         .sorted { $0.date < $1.date }
                         .map { MouvementSauvegarde(id: UUID(), type: $0.type, montant: $0.montant, note: $0.note, date: $0.date) }
@@ -93,7 +99,13 @@ extension Sauvegarde {
             contexte.delete(mouvement)
         }
         for copie in clients {
-            let client = Client(nom: copie.nom, telephone: copie.telephone, dateCreation: copie.dateCreation)
+            let client = Client(
+                nom: copie.nom,
+                telephone: copie.telephone,
+                dateCreation: copie.dateCreation,
+                plafond: copie.plafond ?? 0,
+                estFournisseur: copie.fournisseur ?? false
+            )
             contexte.insert(client)
             for m in copie.mouvements {
                 let mouvement = Mouvement(montant: m.montant, note: m.note, date: m.date, type: m.type)

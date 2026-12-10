@@ -60,7 +60,7 @@ extension GenerateurPDF {
         var solde = 0.0
         let lignes: [LigneReleve] = client.mouvements.sorted { $0.date < $1.date }.map { m in
             solde += m.type == .dette ? m.montant : -m.montant
-            return LigneReleve(date: m.date, detail: m.note.isEmpty ? m.type.libelle : m.note, type: m.type, montant: m.montant, solde: solde)
+            return LigneReleve(date: m.date, detail: m.note.isEmpty ? m.type.libelle(fournisseur: client.estFournisseur) : m.note, type: m.type, montant: m.montant, solde: solde)
         }
         let decoupage = decouper(lignes, premiere: 15, suivantes: 22)
         let pages = decoupage.enumerated().map { index, lignesPage in
@@ -73,7 +73,7 @@ extension GenerateurPDF {
                         colonnes: [
                             .init(titre: String.local("Date"), largeur: 72),
                             .init(titre: String.local("Détail")),
-                            .init(titre: String.local("Dette"), largeur: 82, fin: true),
+                            .init(titre: TypeMouvement.dette.libelle(fournisseur: client.estFournisseur), largeur: 82, fin: true),
                             .init(titre: String.local("Paiement"), largeur: 82, fin: true),
                             .init(titre: String.local("Solde"), largeur: 90, fin: true),
                         ],
@@ -110,7 +110,7 @@ private struct ResumeReleve: View {
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
             VStack(alignment: .leading, spacing: 3) {
-                Text(verbatim: String.local("Client"))
+                Text(verbatim: client.estFournisseur ? String.local("Fournisseur") : String.local("Client"))
                     .font(.system(size: 9, weight: .semibold))
                     .foregroundStyle(.secondary)
                 Text(verbatim: client.nom)
@@ -122,7 +122,11 @@ private struct ResumeReleve: View {
                 }
             }
             Spacer()
-            CaseTotal(titre: String.local("Total des dettes"), valeur: client.totalDettes.mru, couleur: .dette)
+            CaseTotal(
+                titre: client.estFournisseur ? String.local("Total des achats") : String.local("Total des dettes"),
+                valeur: client.totalDettes.mru,
+                couleur: .dette
+            )
             CaseTotal(titre: String.local("Total des paiements"), valeur: client.totalPaiements.mru, couleur: .paiement)
             CaseTotal(
                 titre: client.solde > 0 ? String.local("Reste à payer") : String.local("Solde"),

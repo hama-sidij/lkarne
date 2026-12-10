@@ -16,3 +16,13 @@ extension Double {
         )
     }
 }
+
+extension String {
+    /// Montant tapé par l'utilisateur (chiffres arabes, virgule et espaces acceptés).
+    var montantSaisi: Double? {
+        let nettoye = chiffresLatins
+            .replacingOccurrences(of: ",", with: ".")
+            .filter { !$0.isWhitespace }
+        return Double(nettoye)
+    }
+}

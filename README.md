@@ -16,6 +16,8 @@ Tout reste sur l'iPhone : pas de serveur, pas de compte, pas de connexion Intern
 - **Relevé PDF par client** : bouton « Relevé » de la fiche, tableau daté avec le solde ligne par ligne, à envoyer sur WhatsApp.
 - **Réglages** : nom et téléphone de la boutique (affichés sur les PDF), langue (Français, العربية ou celle du téléphone, changement immédiat).
 - **Sauvegarde** : copie complète du carnet envoyée par WhatsApp, e-mail…, restauration sur un autre téléphone, rappel sur l'accueil après 7 jours sans sauvegarde.
+- **Plafond de crédit** : montant maximum par client ; jauge sur la fiche, alerte avant de dépasser, badge orange dans la liste et sur l'accueil.
+- **Fournisseurs** : second carnet (onglet Clients → Fournisseurs) pour noter les achats à crédit chez les grossistes et ce qu'on leur rembourse ; total dû affiché sur l'accueil.
 - **Exports** : tableau Excel (CSV) de toutes les opérations et rapport PDF de tous les clients.
 - **Rappel** : message au client par WhatsApp (conversation ouverte directement) ou par la feuille de partage :
   « Salam Ahmed, votre solde à la boutique est de 2 350 MRU. Merci ! »
@@ -54,6 +56,8 @@ Le fichier `Lkarne-sauvegarde-AAAA-MM-JJ.json` est du JSON simple (dates ISO 860
       "nom": "Ahmed Salem",
       "telephone": "22 45 67 89",
       "dateCreation": "2026-11-28T09:00:00Z",
+      "plafond": 2500,
+      "fournisseur": false,
       "mouvements": [
         { "id": "UUID", "type": "dette", "montant": 2350, "note": "Huile + sucre + thé", "date": "2026-12-09T03:36:00Z" },
         { "id": "UUID", "type": "paiement", "montant": 1000, "note": "", "date": "2026-12-08T03:36:00Z" }
@@ -63,7 +67,7 @@ Le fichier `Lkarne-sauvegarde-AAAA-MM-JJ.json` est du JSON simple (dates ISO 860
 }
 ```
 
-`type` vaut `dette` ou `paiement` ; le solde d'un client = somme des dettes − somme des paiements. La restauration remplace tout le carnet.
+`plafond` (0 = pas de limite) et `fournisseur` sont facultatifs (absents dans les anciennes sauvegardes). Pour un fournisseur, `dette` est un achat à crédit chez lui. `type` vaut `dette` ou `paiement` ; le solde d'un client = somme des dettes − somme des paiements. La restauration remplace tout le carnet.
 
 ## Lancer le projet
 

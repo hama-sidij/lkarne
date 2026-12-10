@@ -12,7 +12,20 @@ struct AjoutMouvementView: View {
     @State private var montantTexte = ""
     @State private var note = ""
     @State private var date = Date.now
+    @State private var alertePlafond = false
     @FocusState private var montantActif: Bool
+
+    private var fournisseur: Bool { client.estFournisseur }
+
+    /// Solde du client si la dette est validée.
+    private var nouveauSolde: Double {
+        client.solde + (montant ?? 0)
+    }
+
+    /// Cette dette fait passer le client au-dessus de son plafond.
+    private var depassePlafond: Bool {
+        type == .dette && !fournisseur && client.plafond > 0 && nouveauSolde > client.plafond
+    }
 
     /// Montants ajoutés d'une touche.
     private let montantsRapides: [Double] = [100, 200, 500, 1_000, 5_000]
@@ -30,10 +43,7 @@ struct AjoutMouvementView: View {
 
     /// Montant saisi (accepte la virgule et les espaces).
     private var montant: Double? {
-        let nettoye = montantTexte.chiffresLatins
-            .replacingOccurrences(of: ",", with: ".")
-            .filter { !$0.isWhitespace }
-        return Double(nettoye)
+        montantTexte.montantSaisi
     }
 
     private var montantValide: Bool {
@@ -51,7 +61,7 @@ struct AjoutMouvementView: View {
             }
             .scrollDismissesKeyboard(.interactively)
             .background(Color(.systemGroupedBackground))
-            .navigationTitle(type == .dette ? Text("Nouvelle dette") : Text("Nouveau paiement"))
+            .navigationTitle(titre)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -62,6 +72,29 @@ struct AjoutMouvementView: View {
                 boutonValider
             }
             .onAppear { montantActif = true }
+            .alert("Plafond dépassé", isPresented: $alertePlafond) {
+                Button("Valider quand même", role: .destructive, action: enregistrer)
+                Button("Annuler", role: .cancel) {}
+            } message: {
+                Text("Avec cette dette, \(client.nom) devra \(nouveauSolde.mru), plus que son plafond de \(client.plafond.mru).")
+            }
+            .sensoryFeedback(.warning, trigger: alertePlafond) { _, ouverte in ouverte }
+        }
+    }
+
+    private var titre: Text {
+        switch type {
+        case .dette: fournisseur ? Text("Nouvel achat") : Text("Nouvelle dette")
+        case .paiement: Text("Nouveau paiement")
+        }
+    }
+
+    private var etiquette: LocalizedStringKey {
+        switch (type, fournisseur) {
+        case (.dette, false): "Pris à crédit par \(client.nom)"
+        case (.paiement, false): "Remboursé par \(client.nom)"
+        case (.dette, true): "Acheté à crédit chez \(client.nom)"
+        case (.paiement, true): "Payé à \(client.nom)"
         }
     }
 
@@ -69,7 +102,7 @@ struct AjoutMouvementView: View {
 
     private var zoneMontant: some View {
         VStack(spacing: 14) {
-            Label(type == .dette ? "Pris à crédit par \(client.nom)" as LocalizedStringKey : "Remboursé par \(client.nom)", systemImage: type.icone)
+            Label(etiquette, systemImage: type.icone)
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(type.couleur)
                 .padding(.horizontal, 14)
@@ -89,6 +122,16 @@ struct AjoutMouvementView: View {
             Text("Solde actuel : \(client.solde.mru)")
                 .font(.footnote.weight(.medium))
                 .foregroundStyle(.secondary)
+
+            if depassePlafond {
+                Label("Dépasse le plafond de \(client.plafond.mru)", systemImage: "exclamationmark.triangle.fill")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.orange)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 6)
+                    .background(Color.orange.opacity(0.12), in: .capsule)
+                    .transition(.scale.combined(with: .opacity))
+            }
 
             // Montants rapides : tiennent tous sur une ligne
             HStack(spacing: 6) {
@@ -113,6 +156,7 @@ struct AjoutMouvementView: View {
         .padding(.vertical, 20)
         .frame(maxWidth: .infinity)
         .background(Color.fondCarte, in: .rect(cornerRadius: 24))
+        .animation(.snappy, value: depassePlafond)
     }
 
     // MARK: - Note et date
@@ -183,7 +227,16 @@ struct AjoutMouvementView: View {
         montantTexte = total.rounded() == total ? String(Int(total)) : String(total)
     }
 
+    /// Demande confirmation si le plafond est dépassé.
     private func valider() {
+        if depassePlafond {
+            alertePlafond = true
+        } else {
+            enregistrer()
+        }
+    }
+
+    private func enregistrer() {
         guard let montant, montant > 0 else { return }
         let mouvement = Mouvement(
             montant: montant,

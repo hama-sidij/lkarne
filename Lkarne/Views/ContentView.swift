@@ -9,11 +9,18 @@ enum Onglet: String {
 struct ContentView: View {
     /// Onglet affiché (gardé quand la langue change et que l'interface se reconstruit).
     @SceneStorage("onglet") private var onglet: Onglet = .accueil
+    @AppStorage(Carnet.cleStockage) private var carnet: Carnet = .clients
 
     var body: some View {
         TabView(selection: $onglet) {
             Tab("Accueil", systemImage: "house.fill", value: .accueil) {
-                AccueilView(ouvrirReglages: { onglet = .reglages })
+                AccueilView(
+                    ouvrirReglages: { onglet = .reglages },
+                    ouvrirFournisseurs: {
+                        carnet = .fournisseurs
+                        onglet = .clients
+                    }
+                )
             }
             Tab("Clients", systemImage: "person.2.fill", value: .clients) {
                 ClientsListView()

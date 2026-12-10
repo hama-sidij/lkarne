@@ -1,10 +1,15 @@
 import SwiftUI
 import SwiftData
 
-/// Onglet Activité : toutes les dettes et tous les paiements, jour par jour.
+/// Onglet Activité : toutes les dettes et tous les paiements des clients, jour par jour.
+/// (L'historique d'un fournisseur se trouve sur sa fiche.)
 struct ActiviteView: View {
-    @Query(sort: \Mouvement.date, order: .reverse) private var mouvements: [Mouvement]
+    @Query(sort: \Mouvement.date, order: .reverse) private var tousMouvements: [Mouvement]
     @State private var filtre: Filtre = .tout
+
+    private var mouvements: [Mouvement] {
+        tousMouvements.filter { $0.client?.estFournisseur != true }
+    }
 
     enum Filtre: String, CaseIterable, Identifiable {
         case tout = "Tout"

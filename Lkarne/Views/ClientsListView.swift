@@ -1,13 +1,22 @@
 import SwiftUI
 import SwiftData
 
-/// Onglet Clients : liste triée par nom, recherche, ajout et suppression.
+/// Onglet Clients : carnet des clients et carnet des fournisseurs, recherche, ajout et suppression.
 struct ClientsListView: View {
     @Environment(\.modelContext) private var contexte
-    @Query private var clients: [Client]
+    @Query private var tous: [Client]
+    /// Carnet affiché (partagé avec l'accueil, qui peut ouvrir les fournisseurs).
+    @AppStorage(Carnet.cleStockage) private var carnet: Carnet = .clients
 
     @State private var recherche = ""
     @State private var afficherAjout = false
+
+    private var fournisseurs: Bool { carnet == .fournisseurs }
+
+    /// Clients ou fournisseurs selon le carnet affiché.
+    private var clients: [Client] {
+        tous.filter { $0.estFournisseur == fournisseurs }
+    }
 
     /// Clients triés par nom puis filtrés par la recherche (nom ou téléphone).
     private var clientsFiltres: [Client] {
@@ -23,14 +32,8 @@ struct ClientsListView: View {
 
     var body: some View {
         NavigationStack {
-            Group {
-                if clients.isEmpty {
-                    ecranVide
-                } else {
-                    liste
-                }
-            }
-            .navigationTitle("Clients")
+            liste
+            .navigationTitle(fournisseurs ? "Fournisseurs" : "Clients")
             .navigationDestination(for: Client.self) { client in
                 ClientDetailView(client: client)
             }
@@ -39,12 +42,12 @@ struct ClientsListView: View {
                     Button {
                         afficherAjout = true
                     } label: {
-                        Label("Ajouter un client", systemImage: "plus")
+                        Label(fournisseurs ? "Ajouter un fournisseur" : "Ajouter un client", systemImage: "plus")
                     }
                 }
             }
             .sheet(isPresented: $afficherAjout) {
-                AjoutClientView()
+                AjoutClientView(fournisseur: fournisseurs)
             }
         }
     }
@@ -52,6 +55,22 @@ struct ClientsListView: View {
     private var liste: some View {
         List {
             if recherche.isEmpty {
+                Section {
+                    Picker("Carnet", selection: $carnet.animation(.snappy)) {
+                        Text("Clients").tag(Carnet.clients)
+                        Text("Fournisseurs").tag(Carnet.fournisseurs)
+                    }
+                    .pickerStyle(.segmented)
+                }
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets())
+            }
+            if clients.isEmpty {
+                Section {
+                    ecranVide
+                }
+                .listRowBackground(Color.clear)
+            } else if recherche.isEmpty {
                 Section {
                     resume
                 }
@@ -65,44 +84,69 @@ struct ClientsListView: View {
             }
             .onDelete(perform: supprimer)
         }
+        .listSectionSpacing(.compact)
         .searchable(text: $recherche, prompt: "Nom ou téléphone")
         .overlay {
-            if clientsFiltres.isEmpty {
+            if !clients.isEmpty && clientsFiltres.isEmpty {
                 ContentUnavailableView.search(text: recherche)
             }
         }
     }
 
-    /// Bandeau : nombre de clients qui doivent et total dû.
+    /// Bandeau : total dû (par les clients, ou aux fournisseurs).
     private var resume: some View {
         let debiteurs = clients.filter { $0.solde > 0 }
         let total = debiteurs.reduce(0) { $0 + $1.solde }
+        let couleur = fournisseurs ? Color.orange : Color.dette
+        let horsPlafond = clients.filter(\.depassePlafond).count
         return HStack(spacing: 12) {
-            Image(systemName: "person.crop.circle.badge.exclamationmark")
+            Image(systemName: fournisseurs ? "shippingbox.fill" : "person.crop.circle.badge.exclamationmark")
                 .font(.title2)
-                .foregroundStyle(Color.dette)
+                .foregroundStyle(couleur)
             VStack(alignment: .leading, spacing: 2) {
-                Text("\(debiteurs.count) sur \(clients.count) doivent de l'argent")
-                    .font(.subheadline.weight(.semibold))
-                Text("Total : \(total.mru)")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
+                if fournisseurs {
+                    Text("Vous devez \(total.mru)")
+                        .font(.subheadline.weight(.semibold))
+                    Text("À \(debiteurs.count) fournisseurs sur \(clients.count)")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                } else {
+                    Text("\(debiteurs.count) sur \(clients.count) doivent de l'argent")
+                        .font(.subheadline.weight(.semibold))
+                    Text("Total : \(total.mru)")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                    if horsPlafond > 0 {
+                        Label("\(horsPlafond) au-dessus du plafond", systemImage: "exclamationmark.triangle.fill")
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(.orange)
+                    }
+                }
             }
             Spacer()
         }
         .padding(14)
-        .background(Color.dette.opacity(0.08), in: .rect(cornerRadius: 16))
+        .background(couleur.opacity(0.08), in: .rect(cornerRadius: 16))
     }
 
-    /// Écran affiché tant qu'aucun client n'a été ajouté.
+    /// Message affiché tant que le carnet est vide.
     private var ecranVide: some View {
         ContentUnavailableView {
-            Label("Aucun client", systemImage: "book.closed.fill")
-                .foregroundStyle(Color.lkVert)
+            if fournisseurs {
+                Label("Aucun fournisseur", systemImage: "shippingbox.fill")
+                    .foregroundStyle(Color.lkVert)
+            } else {
+                Label("Aucun client", systemImage: "book.closed.fill")
+                    .foregroundStyle(Color.lkVert)
+            }
         } description: {
-            Text("Ajoutez vos clients pour noter ce qu'ils achètent à crédit et ce qu'ils remboursent, comme dans votre cahier.")
+            if fournisseurs {
+                Text("Notez ici ce que vous achetez à crédit chez vos grossistes et ce que vous leur remboursez.")
+            } else {
+                Text("Ajoutez vos clients pour noter ce qu'ils achètent à crédit et ce qu'ils remboursent, comme dans votre cahier.")
+            }
         } actions: {
-            Button("Ajouter un client") {
+            Button(fournisseurs ? "Ajouter un fournisseur" : "Ajouter un client") {
                 afficherAjout = true
             }
             .buttonStyle(.borderedProminent)

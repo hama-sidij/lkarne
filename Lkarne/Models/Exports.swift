@@ -28,7 +28,7 @@ enum ExportCSV {
     static func mouvements(de clients: [Client]) -> Data {
         // Point-virgule : séparateur attendu par Excel en français
         let entete = [
-            String.local("Date"), String.local("Heure"), String.local("Client"), String.local("Téléphone"),
+            String.local("Date"), String.local("Heure"), String.local("Carnet"), String.local("Nom"), String.local("Téléphone"),
             String.local("Type"), String.local("Montant (MRU)"), String.local("Note"),
         ]
         var lignes = [entete.map(champ).joined(separator: ";")]
@@ -39,9 +39,10 @@ enum ExportCSV {
             let valeurs = [
                 mouvement.date.formatted(.iso8601.year().month().day()),
                 mouvement.date.formatted(.dateTime.hour(.twoDigits(amPM: .omitted)).minute(.twoDigits).locale(Locale(identifier: "fr_FR"))),
+                client.estFournisseur ? String.local("Fournisseur") : String.local("Client"),
                 client.nom,
                 client.telephone,
-                mouvement.type.libelle,
+                mouvement.type.libelle(fournisseur: client.estFournisseur),
                 montant(mouvement.type == .dette ? mouvement.montant : -mouvement.montant),
                 mouvement.note,
             ]

@@ -165,7 +165,7 @@ struct ReglagesView: View {
                 LigneAction(titre: "Tableau Excel", detail: "Toutes les dettes et tous les paiements", icone: "tablecells.fill", couleur: .green)
             }
             Button {
-                exporter { try GenerateurPDF.rapport(clients: clients) }
+                exporter { try GenerateurPDF.rapport(clients: clients.filter { !$0.estFournisseur }) }
             } label: {
                 LigneAction(titre: "Rapport PDF", detail: "Chaque client et son solde", icone: "doc.richtext.fill", couleur: .red)
             }

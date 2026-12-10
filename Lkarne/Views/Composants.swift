@@ -27,6 +27,11 @@ extension TypeMouvement {
         case .paiement: String.local("Paiement")
         }
     }
+
+    /// Nom pour un fournisseur : « Achat » / « Paiement ».
+    func libelle(fournisseur: Bool) -> String {
+        fournisseur && self == .dette ? String.local("Achat") : libelle
+    }
 }
 
 extension Client {
@@ -99,10 +104,18 @@ struct LigneClient: View {
         HStack(spacing: 12) {
             Avatar(nom: client.nom)
             VStack(alignment: .leading, spacing: 2) {
-                Text(client.nom)
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(.primary)
-                    .lineLimit(1)
+                HStack(spacing: 4) {
+                    Text(client.nom)
+                        .font(.body.weight(.semibold))
+                        .foregroundStyle(.primary)
+                        .lineLimit(1)
+                    if client.depassePlafond {
+                        Image(systemName: "exclamationmark.triangle.fill")
+                            .font(.caption)
+                            .foregroundStyle(.orange)
+                            .accessibilityLabel(Text("Plafond dépassé"))
+                    }
+                }
                 Group {
                     if client.telephone.isEmpty {
                         Text("Pas de téléphone")
