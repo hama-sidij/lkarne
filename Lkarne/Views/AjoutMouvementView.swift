@@ -46,8 +46,21 @@ struct AjoutMouvementView: View {
         montantTexte.montantSaisi
     }
 
+    /// Montant enregistré : un paiement ne dépasse jamais ce que le client doit
+    /// (le surplus est de la monnaie, rendue à la main).
+    private var montantRetenu: Double? {
+        guard let montant else { return nil }
+        return type == .paiement ? min(montant, max(client.solde, 0)) : montant
+    }
+
+    /// Monnaie à rendre quand le client donne plus que ce qu'il doit.
+    private var monnaie: Double {
+        guard type == .paiement, let montant else { return 0 }
+        return max(montant - max(client.solde, 0), 0)
+    }
+
     private var montantValide: Bool {
-        (montant ?? 0) > 0
+        (montantRetenu ?? 0) > 0
     }
 
     var body: some View {
@@ -133,6 +146,16 @@ struct AjoutMouvementView: View {
                     .transition(.scale.combined(with: .opacity))
             }
 
+            if monnaie > 0 {
+                Label("Monnaie à rendre : \(monnaie.mru)", systemImage: "arrow.uturn.backward.circle.fill")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.blue)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 6)
+                    .background(Color.blue.opacity(0.12), in: .capsule)
+                    .transition(.scale.combined(with: .opacity))
+            }
+
             // Paiement de tout le solde en une touche
             if type == .paiement && client.solde > 0 {
                 Button {
@@ -172,6 +195,7 @@ struct AjoutMouvementView: View {
         .frame(maxWidth: .infinity)
         .background(Color.fondCarte, in: .rect(cornerRadius: 24))
         .animation(.snappy, value: depassePlafond)
+        .animation(.snappy, value: monnaie > 0)
     }
 
     // MARK: - Note et date
@@ -215,8 +239,8 @@ struct AjoutMouvementView: View {
     private var boutonValider: some View {
         Button(action: valider) {
             Group {
-                if montantValide, let montant {
-                    Label("Valider \(montant.mru)", systemImage: "checkmark")
+                if montantValide, let montantRetenu {
+                    Label("Valider \(montantRetenu.mru)", systemImage: "checkmark")
                 } else {
                     Label("Valider", systemImage: "checkmark")
                 }
@@ -252,7 +276,7 @@ struct AjoutMouvementView: View {
     }
 
     private func enregistrer() {
-        guard let montant, montant > 0 else { return }
+        guard let montant = montantRetenu, montant > 0 else { return }
         let mouvement = Mouvement(
             montant: montant,
             note: note.trimmingCharacters(in: .whitespacesAndNewlines),

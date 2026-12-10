@@ -924,6 +924,16 @@
         }
       }
     },
+    "Monnaie à rendre : %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الباقي للزبون: %@"
+          }
+        }
+      }
+    },
     "Montant (MRU)": {
       "localizations": {
         "ar": {

@@ -101,9 +101,11 @@ struct ClientDetailView: View {
                 BoutonAction(titre: fournisseur ? "Achat" : "Dette", icone: "plus", couleur: .dette) {
                     typeAjout = .dette
                 }
+                // Rien à payer tant qu'il ne doit rien
                 BoutonAction(titre: "Paiement", icone: "minus", couleur: .paiement) {
                     typeAjout = .paiement
                 }
+                .disabled(client.solde <= 0)
             }
 
             // Raccourcis façon fiche Contacts : grisés quand ils ne servent pas
