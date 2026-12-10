@@ -36,9 +36,27 @@ struct ClientDetailView: View {
         }
         .navigationTitle(client.nom)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            // Rappel visible seulement si le client doit de l'argent
+            if client.solde > 0 {
+                ToolbarItem(placement: .primaryAction) {
+                    ShareLink(
+                        item: messageRappel,
+                        preview: SharePreview("Rappel pour \(client.nom)")
+                    ) {
+                        Label("Envoyer un rappel", systemImage: "bell.badge")
+                    }
+                }
+            }
+        }
         .sheet(item: $typeAjout) { type in
             AjoutMouvementView(client: client, type: type)
         }
+    }
+
+    /// Message envoyé par WhatsApp, SMS… via la feuille de partage.
+    private var messageRappel: String {
+        "Salam \(client.nom), votre solde à la boutique est de \(client.solde.mru). Merci !"
     }
 
     /// Grand solde et les deux gros boutons d'action.
