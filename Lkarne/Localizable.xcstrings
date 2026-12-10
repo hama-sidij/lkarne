@@ -1174,6 +1174,16 @@
         }
       }
     },
+    "Payé": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مدفوع"
+          }
+        }
+      }
+    },
     "Payé d'avance": {
       "localizations": {
         "ar": {
@@ -1404,6 +1414,16 @@
         }
       }
     },
+    "Reste %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الباقي %@"
+          }
+        }
+      }
+    },
     "Reste à payer": {
       "localizations": {
         "ar": {
@@ -1620,6 +1640,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "الكل"
+          }
+        }
+      }
+    },
+    "Tout est payé": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم دفع كل شيء"
+          }
+        }
+      }
+    },
+    "Tout payé : %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دفع الكل: %@"
           }
         }
       }

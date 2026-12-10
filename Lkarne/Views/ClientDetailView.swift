@@ -37,10 +37,11 @@ struct ClientDetailView: View {
                 .listRowBackground(Color.clear)
                 .listRowInsets(EdgeInsets())
             } else {
+                let restes = client.resteParDette
                 ForEach(jours, id: \.jour) { groupe in
                     Section {
                         ForEach(groupe.mouvements) { mouvement in
-                            LigneMouvement(mouvement: mouvement, heureSeule: true)
+                            LigneMouvement(mouvement: mouvement, heureSeule: true, reste: restes[mouvement.persistentModelID])
                         }
                         .onDelete { positions in
                             supprimer(positions.map { groupe.mouvements[$0] })
@@ -193,7 +194,7 @@ struct ClientDetailView: View {
         }
         if client.solde > 0 { return "Doit à la boutique" }
         if client.solde < 0 { return "Payé d'avance" }
-        return "Ne doit rien"
+        return client.mouvements.isEmpty ? "Ne doit rien" : "Tout est payé"
     }
 
     // MARK: - Rappel

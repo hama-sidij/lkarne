@@ -146,6 +146,11 @@ struct LigneMouvement: View {
     var afficherClient = false
     /// N'affiche que l'heure (quand le jour est déjà dans l'en-tête).
     var heureSeule = false
+    /// Pour une dette : ce qui reste à payer (nil = ne pas l'indiquer).
+    var reste: Double?
+
+    /// Dette entièrement remboursée.
+    private var payee: Bool { type == .dette && reste == 0 }
 
     private var type: TypeMouvement { mouvement.type }
 
@@ -186,10 +191,27 @@ struct LigneMouvement: View {
 
             Spacer(minLength: 8)
 
-            Text((type == .dette ? "+" : "−") + mouvement.montant.mru)
-                .font(.callout.weight(.semibold).monospacedDigit())
-                .foregroundStyle(type.couleur)
-                .lineLimit(1)
+            VStack(alignment: .trailing, spacing: 3) {
+                Text((type == .dette ? "+" : "−") + mouvement.montant.mru)
+                    .font(.callout.weight(.semibold).monospacedDigit())
+                    .foregroundStyle(payee ? Color.secondary : type.couleur)
+                    .strikethrough(payee)
+                    .lineLimit(1)
+                if type == .dette, let reste {
+                    if reste == 0 {
+                        HStack(spacing: 3) {
+                            Image(systemName: "checkmark.circle.fill")
+                            Text("Payé")
+                        }
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(Color.paiement)
+                    } else if reste < mouvement.montant {
+                        Text("Reste \(reste.mru)")
+                            .font(.caption.weight(.semibold).monospacedDigit())
+                            .foregroundStyle(.orange)
+                    }
+                }
+            }
         }
         .padding(.vertical, 2)
     }

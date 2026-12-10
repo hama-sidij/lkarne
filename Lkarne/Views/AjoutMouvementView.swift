@@ -133,6 +133,21 @@ struct AjoutMouvementView: View {
                     .transition(.scale.combined(with: .opacity))
             }
 
+            // Paiement de tout le solde en une touche
+            if type == .paiement && client.solde > 0 {
+                Button {
+                    montantTexte = client.solde.rounded() == client.solde ? String(Int(client.solde)) : String(client.solde)
+                } label: {
+                    Label("Tout payé : \(client.solde.mru)", systemImage: "checkmark.seal.fill")
+                        .font(.subheadline.weight(.bold))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 9)
+                        .background(Color.paiement.gradient, in: .capsule)
+                }
+                .buttonStyle(.plain)
+            }
+
             // Montants rapides : tiennent tous sur une ligne
             HStack(spacing: 6) {
                 ForEach(montantsRapides, id: \.self) { valeur in

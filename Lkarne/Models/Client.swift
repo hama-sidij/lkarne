@@ -39,6 +39,19 @@ final class Client {
         totalDettes - totalPaiements
     }
 
+    /// Ce qui reste à payer sur chaque dette : les paiements remboursent
+    /// d'abord les dettes les plus anciennes (0 = dette entièrement payée).
+    var resteParDette: [PersistentIdentifier: Double] {
+        var disponible = totalPaiements
+        var restes: [PersistentIdentifier: Double] = [:]
+        for dette in mouvements.filter({ $0.type == .dette }).sorted(by: { $0.date < $1.date }) {
+            let rembourse = min(disponible, dette.montant)
+            disponible -= rembourse
+            restes[dette.persistentModelID] = dette.montant - rembourse
+        }
+        return restes
+    }
+
     /// Le client doit plus que son plafond de crédit.
     var depassePlafond: Bool {
         !estFournisseur && plafond > 0 && solde > plafond
