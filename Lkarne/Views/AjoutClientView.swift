@@ -13,10 +13,18 @@ struct AjoutClientView: View {
     @State private var nom: String
     @State private var telephone: String
     @State private var plafondTexte: String
+    @State private var confirmationSuppression = false
     @FocusState private var nomActif: Bool
 
-    init(client: Client? = nil, fournisseur: Bool = false) {
+    /// Appelé avec le nouveau client juste après sa création.
+    private let cree: ((Client) -> Void)?
+    /// Supprime le client modifié (bouton rouge en bas ; nil = pas de bouton).
+    private let supprimer: (() -> Void)?
+
+    init(client: Client? = nil, fournisseur: Bool = false, cree: ((Client) -> Void)? = nil, supprimer: (() -> Void)? = nil) {
         self.client = client
+        self.cree = cree
+        self.supprimer = supprimer
         self.fournisseur = client?.estFournisseur ?? fournisseur
         _nom = State(initialValue: client?.nom ?? "")
         _telephone = State(initialValue: client?.telephone ?? "")
@@ -79,6 +87,16 @@ struct AjoutClientView: View {
                         Text("Le maximum que ce client peut devoir. L'app vous prévient avant de le dépasser. Laissez vide pour ne pas limiter.")
                     }
                 }
+
+                if let client, supprimer != nil {
+                    Section {
+                        Button(role: .destructive) {
+                            confirmationSuppression = true
+                        } label: {
+                            Label(client.estFournisseur ? "Supprimer ce fournisseur" : "Supprimer ce client", systemImage: "trash")
+                        }
+                    }
+                }
             }
             .navigationTitle(titre)
             .navigationBarTitleDisplayMode(.inline)
@@ -94,6 +112,17 @@ struct AjoutClientView: View {
             .onAppear {
                 if client == nil { nomActif = true }
             }
+            .confirmationDialog(
+                Text("Supprimer \(nomPropre) ?"),
+                isPresented: $confirmationSuppression,
+                titleVisibility: .visible
+            ) {
+                Button("Supprimer définitivement", role: .destructive) {
+                    supprimer?()
+                }
+            } message: {
+                Text("Toutes ses dettes et tous ses paiements seront effacés. C'est irréversible.")
+            }
         }
         .presentationDetents(fournisseur ? [.medium] : [.large])
     }
@@ -105,7 +134,9 @@ struct AjoutClientView: View {
             client.telephone = numero
             client.plafond = fournisseur ? 0 : plafond
         } else {
-            contexte.insert(Client(nom: nomPropre, telephone: numero, plafond: fournisseur ? 0 : plafond, estFournisseur: fournisseur))
+            let nouveau = Client(nom: nomPropre, telephone: numero, plafond: fournisseur ? 0 : plafond, estFournisseur: fournisseur)
+            contexte.insert(nouveau)
+            cree?(nouveau)
         }
         fermer()
     }

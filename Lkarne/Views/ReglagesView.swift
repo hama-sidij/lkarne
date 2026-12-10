@@ -2,7 +2,7 @@ import SwiftUI
 import SwiftData
 import UniformTypeIdentifiers
 
-/// Onglet Réglages : boutique, sauvegarde, exports et langue.
+/// Onglet Réglages : compte, boutique, sauvegarde, exports et langue.
 struct ReglagesView: View {
     @Environment(\.modelContext) private var contexte
     @Query private var clients: [Client]
@@ -12,6 +12,12 @@ struct ReglagesView: View {
     @AppStorage(Boutique.cleTelephone) private var telephoneBoutique = ""
     @AppStorage(Boutique.cleDerniereSauvegarde) private var derniereSauvegarde: Double = 0
     @AppStorage(Langue.cleStockage) private var langue: Langue = .systeme
+
+    // Compte et code secret
+    @AppStorage(Securite.cleTelephone) private var telephoneCompte = ""
+    @AppStorage(Securite.cleFaceID) private var faceID = true
+    @State private var codeActif = Securite.aUnCode
+    @State private var creationCompte: CreationCompteView.Etape?
 
     // Restauration
     @State private var choixFichierOuvert = false
@@ -23,6 +29,7 @@ struct ReglagesView: View {
         NavigationStack {
             List {
                 enTete
+                sectionCompte
                 sectionBoutique
                 sectionSauvegarde
                 sectionExports
@@ -30,6 +37,11 @@ struct ReglagesView: View {
                 sectionAPropos
             }
             .navigationTitle("Réglages")
+            .sheet(item: $creationCompte, onDismiss: { codeActif = Securite.aUnCode }) { etape in
+                CreationCompteView(etapeDepart: etape, libelleQuitter: "Annuler") {
+                    creationCompte = nil
+                }
+            }
             // Choisir un fichier de sauvegarde à restaurer
             .fileImporter(isPresented: $choixFichierOuvert, allowedContentTypes: [.json]) { resultat in
                 ouvrir(resultat)
@@ -83,6 +95,56 @@ struct ReglagesView: View {
                 }
             }
             .padding(.vertical, 6)
+        }
+    }
+
+    private var sectionCompte: some View {
+        Section {
+            if telephoneCompte.isEmpty {
+                Button {
+                    creationCompte = .numero
+                } label: {
+                    LigneAction(titre: "Créer mon compte", detail: "Votre numéro et un code secret", icone: "person.crop.circle.badge.plus", couleur: .indigo)
+                }
+            } else {
+                LabeledContent {
+                    Text(verbatim: "+222 " + telephoneCompte)
+                        .environment(\.layoutDirection, .leftToRight)
+                } label: {
+                    Label { Text("Mon numéro") } icon: { IconeReglage(nom: "person.crop.circle.fill", couleur: .indigo) }
+                }
+            }
+
+            Toggle(isOn: Binding(
+                get: { codeActif },
+                set: { actif in
+                    if actif {
+                        creationCompte = telephoneCompte.isEmpty ? .numero : .code
+                    } else {
+                        Securite.supprimerCode()
+                        codeActif = false
+                    }
+                }
+            )) {
+                Label { Text("Code à l'ouverture") } icon: { IconeReglage(nom: "lock.fill", couleur: .gray) }
+            }
+
+            if codeActif {
+                if let biometrie = Securite.nomBiometrie {
+                    Toggle(isOn: $faceID) {
+                        Label { Text(verbatim: biometrie) } icon: { IconeReglage(nom: "faceid", couleur: .green) }
+                    }
+                }
+                Button {
+                    creationCompte = .code
+                } label: {
+                    LigneAction(titre: "Changer le code", icone: "key.fill", couleur: .orange)
+                }
+            }
+        } header: {
+            Text("Compte et sécurité")
+        } footer: {
+            Text("Si vous oubliez le code, il faudra réinstaller l'app et restaurer une sauvegarde : envoyez-vous des copies.")
         }
     }
 

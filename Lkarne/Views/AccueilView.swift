@@ -12,6 +12,12 @@ struct AccueilView: View {
     /// Ouvre le carnet des fournisseurs.
     var ouvrirFournisseurs: () -> Void = {}
 
+    /// Choix du client en cours (dette ou paiement).
+    @State private var choix: TypeMouvement?
+    /// Client choisi : ouvre la saisie du montant.
+    @State private var saisie: SaisieRapide?
+    @State private var saisieEnAttente: SaisieRapide?
+
     /// Les clients seulement (les fournisseurs ont leur propre carnet).
     private var clients: [Client] {
         tous.filter { !$0.estFournisseur }
@@ -64,6 +70,16 @@ struct AccueilView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 28) {
                     carteTotal
+
+                    HStack(spacing: 12) {
+                        BoutonRapide(titre: "Nouvelle dette", sousTitre: "Un client prend à crédit", icone: "cart.fill", couleur: .dette) {
+                            choix = .dette
+                        }
+                        BoutonRapide(titre: "Paiement reçu", sousTitre: "Un client rembourse", icone: "banknote.fill", couleur: .paiement) {
+                            choix = .paiement
+                        }
+                    }
+                    .fixedSize(horizontal: false, vertical: true)
 
                     if sauvegardeEnRetard {
                         rappelSauvegarde
@@ -125,6 +141,18 @@ struct AccueilView: View {
             .navigationTitle(Text(verbatim: nomBoutique.trimmingCharacters(in: .whitespaces).isEmpty ? "L'karne" : nomBoutique))
             .navigationDestination(for: Client.self) { client in
                 ClientDetailView(client: client)
+            }
+            .sheet(item: $choix, onDismiss: {
+                // Le client est choisi : on enchaîne sur le montant
+                saisie = saisieEnAttente
+                saisieEnAttente = nil
+            }) { type in
+                ChoixClientView(type: type) { client in
+                    saisieEnAttente = SaisieRapide(client: client, type: type)
+                }
+            }
+            .sheet(item: $saisie) { saisie in
+                AjoutMouvementView(client: saisie.client, type: saisie.type)
             }
         }
     }
@@ -266,6 +294,40 @@ struct AccueilView: View {
                 .background(Color.fondCarte, in: .rect(cornerRadius: 20))
             }
         }
+    }
+}
+
+/// Gros bouton de l'accueil : nouvelle dette ou paiement reçu.
+private struct BoutonRapide: View {
+    let titre: LocalizedStringKey
+    let sousTitre: LocalizedStringKey
+    let icone: String
+    let couleur: Color
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            VStack(alignment: .leading, spacing: 10) {
+                Image(systemName: icone)
+                    .font(.system(size: 17, weight: .semibold))
+                    .foregroundStyle(couleur)
+                    .frame(width: 38, height: 38)
+                    .background(.white, in: .rect(cornerRadius: 11))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(titre)
+                        .font(.headline)
+                    Text(sousTitre)
+                        .font(.caption)
+                        .opacity(0.85)
+                }
+                .foregroundStyle(.white)
+                .multilineTextAlignment(.leading)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+            .padding(16)
+            .background(couleur.gradient, in: .rect(cornerRadius: 20))
+        }
+        .buttonStyle(.plain)
     }
 }
 

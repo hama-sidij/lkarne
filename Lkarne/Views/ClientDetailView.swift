@@ -5,11 +5,14 @@ import SwiftData
 struct ClientDetailView: View {
     @Environment(\.modelContext) private var contexte
     @Environment(\.openURL) private var ouvrirURL
+    @Environment(\.dismiss) private var retour
     let client: Client
 
     /// Type de mouvement en cours d'ajout (ouvre la feuille).
     @State private var typeAjout: TypeMouvement?
     @State private var modificationOuverte = false
+    /// Opérations à effacer après confirmation.
+    @State private var aEffacer: [Mouvement] = []
 
     private var fournisseur: Bool { client.estFournisseur }
 
@@ -44,7 +47,7 @@ struct ClientDetailView: View {
                             LigneMouvement(mouvement: mouvement, heureSeule: true, reste: restes[mouvement.persistentModelID])
                         }
                         .onDelete { positions in
-                            supprimer(positions.map { groupe.mouvements[$0] })
+                            aEffacer = positions.map { groupe.mouvements[$0] }
                         }
                     } header: {
                         Text(groupe.jour.libelleJour)
@@ -65,8 +68,29 @@ struct ClientDetailView: View {
         .sheet(item: $typeAjout) { type in
             AjoutMouvementView(client: client, type: type)
         }
+        .confirmationDialog(
+            Text("Effacer cette opération ?"),
+            isPresented: Binding(get: { !aEffacer.isEmpty }, set: { if !$0 { aEffacer = [] } }),
+            titleVisibility: .visible
+        ) {
+            Button("Effacer", role: .destructive) {
+                supprimer(aEffacer)
+                aEffacer = []
+            }
+        } message: {
+            Text("Le solde sera recalculé. À utiliser seulement en cas d'erreur.")
+        }
         .sheet(isPresented: $modificationOuverte) {
-            AjoutClientView(client: client)
+            AjoutClientView(client: client, supprimer: {
+                // Ferme la feuille et la fiche, puis efface le client
+                modificationOuverte = false
+                retour()
+                let aEffacer = client
+                Task {
+                    try? await Task.sleep(for: .milliseconds(500))
+                    contexte.delete(aEffacer)
+                }
+            })
         }
         // Petite vibration quand un mouvement est ajouté
         .sensoryFeedback(trigger: client.mouvements.count) { ancien, nouveau in
@@ -98,11 +122,21 @@ struct ClientDetailView: View {
             }
 
             HStack(spacing: 12) {
-                BoutonAction(titre: fournisseur ? "Achat" : "Dette", icone: "plus", couleur: .dette) {
+                BoutonAction(
+                    titre: fournisseur ? "Achat" : "Dette",
+                    sousTitre: fournisseur ? "Je prends à crédit" : "Il prend à crédit",
+                    icone: "cart.fill",
+                    couleur: .dette
+                ) {
                     typeAjout = .dette
                 }
                 // Rien à payer tant qu'il ne doit rien
-                BoutonAction(titre: "Paiement", icone: "minus", couleur: .paiement) {
+                BoutonAction(
+                    titre: "Paiement",
+                    sousTitre: fournisseur ? "Je rembourse" : "Il rembourse",
+                    icone: "banknote.fill",
+                    couleur: .paiement
+                ) {
                     typeAjout = .paiement
                 }
                 .disabled(client.solde <= 0)
@@ -145,8 +179,12 @@ struct ClientDetailView: View {
                 .minimumScaleFactor(0.5)
                 .contentTransition(.numericText())
             HStack(spacing: 16) {
-                Label(client.totalDettes.mru, systemImage: "arrow.up.right")
-                Label(client.totalPaiements.mru, systemImage: "arrow.down.left")
+                if fournisseur {
+                    Text("Acheté : \(client.totalDettes.mru)")
+                } else {
+                    Text("Pris : \(client.totalDettes.mru)")
+                }
+                Text("Payé : \(client.totalPaiements.mru)")
             }
             .font(.caption.weight(.medium).monospacedDigit())
             .foregroundStyle(.white.opacity(0.85))
@@ -235,17 +273,25 @@ struct ClientDetailView: View {
 /// Gros bouton coloré de la fiche client.
 private struct BoutonAction: View {
     let titre: LocalizedStringKey
+    let sousTitre: LocalizedStringKey
     let icone: String
     let couleur: Color
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
-            Label(titre, systemImage: icone)
-                .font(.headline)
-                .foregroundStyle(.white)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 12)
+            VStack(spacing: 2) {
+                Label(titre, systemImage: icone)
+                    .font(.headline)
+                Text(sousTitre)
+                    .font(.caption.weight(.medium))
+                    .opacity(0.85)
+            }
+            .foregroundStyle(.white)
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 8)
         }
         .buttonStyle(.borderedProminent)
         .tint(couleur)

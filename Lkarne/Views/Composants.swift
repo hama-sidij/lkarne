@@ -192,7 +192,8 @@ struct LigneMouvement: View {
             Spacer(minLength: 8)
 
             VStack(alignment: .trailing, spacing: 3) {
-                Text((type == .dette ? "+" : "−") + mouvement.montant.mru)
+                // Pas de + ni de − : la couleur et l'icône disent si c'est une dette ou un paiement
+                Text(mouvement.montant.mru)
                     .font(.callout.weight(.semibold).monospacedDigit())
                     .foregroundStyle(payee ? Color.secondary : type.couleur)
                     .strikethrough(payee)

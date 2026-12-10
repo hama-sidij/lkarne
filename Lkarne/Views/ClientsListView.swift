@@ -10,6 +10,7 @@ struct ClientsListView: View {
 
     @State private var recherche = ""
     @State private var afficherAjout = false
+    @State private var aSupprimer: Client?
 
     private var fournisseurs: Bool { carnet == .fournisseurs }
 
@@ -45,6 +46,18 @@ struct ClientsListView: View {
                         Label(fournisseurs ? "Ajouter un fournisseur" : "Ajouter un client", systemImage: "plus")
                     }
                 }
+            }
+            .confirmationDialog(
+                Text("Supprimer \(aSupprimer?.nom ?? "") ?"),
+                isPresented: Binding(get: { aSupprimer != nil }, set: { if !$0 { aSupprimer = nil } }),
+                titleVisibility: .visible
+            ) {
+                Button("Supprimer définitivement", role: .destructive) {
+                    if let aSupprimer { contexte.delete(aSupprimer) }
+                    aSupprimer = nil
+                }
+            } message: {
+                Text("Toutes ses dettes et tous ses paiements seront effacés. C'est irréversible.")
             }
             .sheet(isPresented: $afficherAjout) {
                 AjoutClientView(fournisseur: fournisseurs)
@@ -154,11 +167,9 @@ struct ClientsListView: View {
         }
     }
 
+    /// Demande confirmation avant d'effacer le client et tout son historique.
     private func supprimer(_ positions: IndexSet) {
-        let aSupprimer = positions.map { clientsFiltres[$0] }
-        for client in aSupprimer {
-            contexte.delete(client)
-        }
+        aSupprimer = positions.first.map { clientsFiltres[$0] }
     }
 }
 

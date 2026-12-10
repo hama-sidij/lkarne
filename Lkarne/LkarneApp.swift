@@ -6,11 +6,6 @@ import SwiftData
 struct LkarneApp: App {
     /// Données stockées en local sur l'iPhone.
     let conteneur: ModelContainer
-    /// Langue choisie dans l'app.
-    @AppStorage(Langue.cleStockage) private var langue: Langue = .systeme
-    /// L'écran de bienvenue a déjà été vu.
-    @AppStorage(Boutique.cleBienvenue) private var bienvenueVue = false
-
     init() {
         do {
             conteneur = try ModelContainer(for: Client.self, Mouvement.self)
@@ -30,18 +25,7 @@ struct LkarneApp: App {
 
     var body: some Scene {
         WindowGroup {
-            Group {
-                if bienvenueVue {
-                    ContentView()
-                } else {
-                    BienvenueView()
-                }
-            }
-                // Textes, dates et montants dans la langue choisie, de droite à gauche en arabe
-                .environment(\.locale, langue.locale)
-                .environment(\.layoutDirection, langue.sensEcriture)
-                // Reconstruit l'interface quand la langue change
-                .id(langue.code)
+            RacineView()
         }
         .modelContainer(conteneur)
     }

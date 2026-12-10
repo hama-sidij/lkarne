@@ -122,10 +122,10 @@ private struct EnTeteJour: View {
             Spacer()
             let dettes = total(.dette), paiements = total(.paiement)
             if dettes > 0 {
-                Text("+\(dettes.mru)").foregroundStyle(Color.dette)
+                Label(dettes.mru, systemImage: "cart.fill").foregroundStyle(Color.dette)
             }
             if paiements > 0 {
-                Text("−\(paiements.mru)").foregroundStyle(Color.paiement)
+                Label(paiements.mru, systemImage: "banknote.fill").foregroundStyle(Color.paiement)
             }
         }
         .font(.footnote.weight(.semibold).monospacedDigit())

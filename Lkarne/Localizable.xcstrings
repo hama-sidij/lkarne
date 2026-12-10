@@ -14,6 +14,16 @@
         }
       }
     },
+    "%lld chiffres sur 4": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld من 4 أرقام"
+          }
+        }
+      }
+    },
     "%lld clients ont été récupérés.": {
       "localizations": {
         "ar": {
@@ -108,11 +118,21 @@
         }
       }
     },
-    "+%@": {
-      "shouldTranslate": false
-    },
     "0": {
       "shouldTranslate": false
+    },
+    "22 45 67 89": {
+      "shouldTranslate": false
+    },
+    "4 chiffres, demandés à chaque ouverture de l'app.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4 أرقام، تُطلب عند كل فتح للتطبيق."
+          }
+        }
+      }
     },
     "Accueil": {
       "localizations": {
@@ -130,6 +150,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "شراء"
+          }
+        }
+      }
+    },
+    "Acheté : %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المشتريات: %@"
           }
         }
       }
@@ -454,6 +484,16 @@
         }
       }
     },
+    "Changer le code": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تغيير الرمز"
+          }
+        }
+      }
+    },
     "Chaque client et son solde": {
       "localizations": {
         "ar": {
@@ -504,12 +544,72 @@
         }
       }
     },
+    "Code à l'ouverture": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رمز عند الفتح"
+          }
+        }
+      }
+    },
     "Commencer": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "ابدأ"
+          }
+        }
+      }
+    },
+    "Compte et sécurité": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحساب والأمان"
+          }
+        }
+      }
+    },
+    "Confirmez le code": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أكّد الرمز"
+          }
+        }
+      }
+    },
+    "Continuer": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متابعة"
+          }
+        }
+      }
+    },
+    "Créer mon compte": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إنشاء حسابي"
+          }
+        }
+      }
+    },
+    "Créez votre code secret": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أنشئ رمزك السري"
           }
         }
       }
@@ -604,12 +704,42 @@
         }
       }
     },
+    "Effacer": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف"
+          }
+        }
+      }
+    },
+    "Effacer cette opération ?": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف هذه العملية؟"
+          }
+        }
+      }
+    },
     "Enregistrer": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "حفظ"
+          }
+        }
+      }
+    },
+    "Entrez votre code": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أدخل رمزك"
           }
         }
       }
@@ -814,6 +944,46 @@
         }
       }
     },
+    "Il prend à crédit": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يأخذ بالدين"
+          }
+        }
+      }
+    },
+    "Il rembourse": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يسدّد"
+          }
+        }
+      }
+    },
+    "Je prends à crédit": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آخذ بالدين"
+          }
+        }
+      }
+    },
+    "Je rembourse": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أسدّد"
+          }
+        }
+      }
+    },
     "L'karne": {
       "localizations": {
         "ar": {
@@ -874,12 +1044,32 @@
         }
       }
     },
+    "Le solde sera recalculé. À utiliser seulement en cas d'erreur.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سيُعاد حساب الرصيد. استعمل هذا فقط عند الخطأ."
+          }
+        }
+      }
+    },
     "Les dettes et paiements apparaîtront ici.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "ستظهر الديون والدفعات هنا."
+          }
+        }
+      }
+    },
+    "Les deux codes ne sont pas pareils. Recommencez.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الرمزان غير متطابقين. أعد المحاولة."
           }
         }
       }
@@ -920,6 +1110,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "تعديل"
+          }
+        }
+      }
+    },
+    "Mon numéro": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رقمي"
           }
         }
       }
@@ -1134,6 +1334,16 @@
         }
       }
     },
+    "Ouvrir votre carnet": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح دفترك"
+          }
+        }
+      }
+    },
     "Page %lld sur %lld": {
       "localizations": {
         "ar": {
@@ -1150,6 +1360,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "دفعة"
+          }
+        }
+      }
+    },
+    "Paiement reçu": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دفعة مستلمة"
           }
         }
       }
@@ -1194,6 +1414,16 @@
         }
       }
     },
+    "Payé : %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المدفوع: %@"
+          }
+        }
+      }
+    },
     "Payé d'avance": {
       "localizations": {
         "ar": {
@@ -1220,6 +1450,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "لا تنسَ الحفظ"
+          }
+        }
+      }
+    },
+    "Personne ne vous doit d'argent": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا أحد مدين لك"
           }
         }
       }
@@ -1284,12 +1524,52 @@
         }
       }
     },
+    "Plus tard": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لاحقًا"
+          }
+        }
+      }
+    },
+    "Pris : %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المأخوذ: %@"
+          }
+        }
+      }
+    },
     "Pris à crédit par %@": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "أخذه %@ بالدَّين"
+          }
+        }
+      }
+    },
+    "Qui prend à crédit ?": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من يأخذ بالدين؟"
+          }
+        }
+      }
+    },
+    "Qui rembourse ?": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من يسدّد؟"
           }
         }
       }
@@ -1544,6 +1824,16 @@
         }
       }
     },
+    "Si vous oubliez le code, il faudra réinstaller l'app et restaurer une sauvegarde : envoyez-vous des copies.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إذا نسيت الرمز، يجب إعادة تثبيت التطبيق واسترجاع نسخة احتياطية: أرسل لنفسك نسخًا."
+          }
+        }
+      }
+    },
     "Solde": {
       "localizations": {
         "ar": {
@@ -1574,12 +1864,72 @@
         }
       }
     },
+    "Supprimer %@ ?": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف %@؟"
+          }
+        }
+      }
+    },
+    "Supprimer ce client": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف هذا الزبون"
+          }
+        }
+      }
+    },
+    "Supprimer ce fournisseur": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف هذا المورّد"
+          }
+        }
+      }
+    },
+    "Supprimer définitivement": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف نهائي"
+          }
+        }
+      }
+    },
     "Tableau Excel": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "جدول Excel"
+          }
+        }
+      }
+    },
+    "Taper le code": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كتابة الرمز"
+          }
+        }
+      }
+    },
+    "Tapez le même code une deuxième fois.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اكتب نفس الرمز مرة ثانية."
           }
         }
       }
@@ -1684,6 +2034,16 @@
         }
       }
     },
+    "Toutes ses dettes et tous ses paiements seront effacés. C'est irréversible.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ستُحذف كل ديونه ودفعاته. لا يمكن التراجع."
+          }
+        }
+      }
+    },
     "Type": {
       "localizations": {
         "ar": {
@@ -1710,6 +2070,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "الهاتف (اختياري)"
+          }
+        }
+      }
+    },
+    "Un client prend à crédit": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "زبون يأخذ بالدين"
+          }
+        }
+      }
+    },
+    "Un client rembourse": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "زبون يسدّد"
           }
         }
       }
@@ -1760,6 +2140,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "بياناتك تبقى على هاتفك."
+          }
+        }
+      }
+    },
+    "Votre compte": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حسابك"
+          }
+        }
+      }
+    },
+    "Votre numéro de téléphone": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رقم هاتفك"
+          }
+        }
+      }
+    },
+    "Votre numéro et un code secret": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رقمك ورمز سري"
+          }
+        }
+      }
+    },
+    "Votre numéro et un code secret protègent votre carnet : personne d'autre ne peut l'ouvrir.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رقمك ورمز سري يحميان دفترك: لا يستطيع أحد غيرك فتحه."
           }
         }
       }
@@ -1852,9 +2272,6 @@
           }
         }
       }
-    },
-    "−%@": {
-      "shouldTranslate": false
     }
   },
   "version": "1.0"
