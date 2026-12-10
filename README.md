@@ -7,11 +7,12 @@ Tout reste sur l'iPhone : pas de serveur, pas de compte, pas de connexion Intern
 
 ## Fonctionnalités
 
-- **Accueil** : ce qu'on vous doit au total, ce que vous avez récupéré ce mois-ci, le nombre de clients et les 5 plus gros débiteurs.
-- **Clients** : liste triée par nom avec le solde de chacun (rouge s'il doit, vert sinon), recherche par nom ou téléphone, ajout et suppression par glissement.
-- **Fiche client** : grand solde, boutons **+ Dette** et **− Paiement**, historique daté du plus récent au plus ancien.
-- **Ajout d'une dette ou d'un paiement** : montant, note facultative (« pain + lait »), date.
-- **Rappel** : envoi d'un message au client par WhatsApp, SMS… via la feuille de partage :
+- **Accueil** : grande carte « On vous doit », clients à relancer, ce que vous avez récupéré ce mois-ci, nombre de clients, les 5 plus gros débiteurs et l'activité récente.
+- **Clients** : liste triée par nom avec avatar et solde (rouge s'il doit, vert sinon), résumé des débiteurs, recherche par nom ou téléphone, ajout et suppression par glissement.
+- **Fiche client** : grand solde coloré, boutons **Dette** et **Paiement**, boutons **Appeler** et **WhatsApp**, historique regroupé par jour.
+- **Ajout d'une dette ou d'un paiement** : grand montant, montants rapides (+100, +500, +1 000…), suggestions de note (Pain, Lait, Riz… ou Bankily, Masrvi, Sedad pour les paiements), date.
+- **Activité** : toutes les dettes et tous les paiements jour par jour, avec les totaux du jour et un filtre.
+- **Rappel** : message au client par WhatsApp (conversation ouverte directement) ou par la feuille de partage :
   « Salam Ahmed, votre solde à la boutique est de 2 350 MRU. Merci ! »
 
 ## Technique
@@ -24,9 +25,12 @@ Tout reste sur l'iPhone : pas de serveur, pas de compte, pas de connexion Intern
 Lkarne/
 ├── LkarneApp.swift          Point d'entrée et conteneur SwiftData
 ├── Models/                  Client, Mouvement, format MRU, données d'exemple
-├── Views/                   Accueil, liste et fiche client, feuilles d'ajout
+├── Views/                   Accueil, Clients, Activité, fiche client, feuilles d'ajout, composants
 └── Assets.xcassets          Icône et couleur d'accent
+Outils/GenererIcone.swift    Dessine l'icône de l'app (carnet + pièce au croissant et à l'étoile)
 ```
+
+En mode Debug, lancer l'app avec l'argument `-exemples` la remplit de clients fictifs si elle est vide (pratique pour tester le design).
 
 ## Lancer le projet
 

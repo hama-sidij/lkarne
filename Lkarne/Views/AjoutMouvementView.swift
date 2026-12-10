@@ -14,6 +14,16 @@ struct AjoutMouvementView: View {
     @State private var date = Date.now
     @FocusState private var montantActif: Bool
 
+    /// Montants ajoutés d'une touche.
+    private let montantsRapides: [Double] = [100, 200, 500, 1_000, 5_000]
+
+    /// Suggestions de note selon le type de mouvement.
+    private var suggestions: [String] {
+        type == .dette
+            ? ["Pain", "Lait", "Riz", "Sucre", "Thé", "Huile", "Gaz", "Savon"]
+            : ["Espèces", "Bankily", "Masrvi", "Sedad"]
+    }
+
     /// Montant saisi (accepte la virgule et les espaces).
     private var montant: Double? {
         let nettoye = montantTexte
@@ -26,54 +36,141 @@ struct AjoutMouvementView: View {
         (montant ?? 0) > 0
     }
 
-    private var couleur: Color {
-        type == .dette ? .red : .green
-    }
-
     var body: some View {
         NavigationStack {
-            Form {
-                Section {
-                    HStack(alignment: .firstTextBaseline) {
-                        TextField("0", text: $montantTexte)
-                            .keyboardType(.decimalPad)
-                            .focused($montantActif)
-                            .font(.system(size: 52, weight: .bold, design: .rounded).monospacedDigit())
-                            .foregroundStyle(couleur)
-                            .multilineTextAlignment(.trailing)
-                            .minimumScaleFactor(0.5)
-                        Text("MRU")
-                            .font(.title2.weight(.semibold))
-                            .foregroundStyle(.secondary)
-                    }
-                    .padding(.vertical, 8)
-                } header: {
-                    Text(type == .dette ? "Montant pris à crédit" : "Montant remboursé")
-                } footer: {
-                    Text("Client : \(client.nom) · solde actuel \(client.solde.mru)")
+            ScrollView {
+                VStack(spacing: 24) {
+                    zoneMontant
+                    carteDetails
                 }
-
-                Section("Note (facultatif)") {
-                    TextField("Exemple : pain + lait", text: $note)
-                }
-
-                Section {
-                    DatePicker("Date", selection: $date)
-                }
+                .padding()
             }
+            .scrollDismissesKeyboard(.interactively)
+            .background(Color(.systemGroupedBackground))
             .navigationTitle(type == .dette ? "Nouvelle dette" : "Nouveau paiement")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Annuler") { fermer() }
                 }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Valider", action: valider)
-                        .disabled(!montantValide)
-                }
+            }
+            .safeAreaInset(edge: .bottom) {
+                boutonValider
             }
             .onAppear { montantActif = true }
         }
+    }
+
+    // MARK: - Montant
+
+    private var zoneMontant: some View {
+        VStack(spacing: 14) {
+            Label(type == .dette ? "Pris à crédit par \(client.nom)" : "Remboursé par \(client.nom)", systemImage: type.icone)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(type.couleur)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 7)
+                .background(type.couleur.opacity(0.12), in: .capsule)
+                .lineLimit(1)
+
+            TextField("0", text: $montantTexte)
+                .keyboardType(.decimalPad)
+                .focused($montantActif)
+                .font(.system(size: 64, weight: .bold, design: .rounded).monospacedDigit())
+                .foregroundStyle(type.couleur)
+                .multilineTextAlignment(.center)
+                .minimumScaleFactor(0.4)
+                .lineLimit(1)
+
+            Text("MRU · solde actuel \(client.solde.mru)")
+                .font(.footnote.weight(.medium))
+                .foregroundStyle(.secondary)
+
+            // Montants rapides : tiennent tous sur une ligne
+            HStack(spacing: 6) {
+                ForEach(montantsRapides, id: \.self) { valeur in
+                    Button {
+                        ajouter(valeur)
+                    } label: {
+                        Text("+\(valeur.formatted(.number.precision(.fractionLength(0)).locale(Locale(identifier: "fr_FR"))))")
+                            .font(.subheadline.weight(.semibold).monospacedDigit())
+                            .foregroundStyle(type.couleur)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.7)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 9)
+                            .background(type.couleur.opacity(0.12), in: .capsule)
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .padding(.horizontal, 14)
+        }
+        .padding(.vertical, 20)
+        .frame(maxWidth: .infinity)
+        .background(Color.fondCarte, in: .rect(cornerRadius: 24))
+    }
+
+    // MARK: - Note et date
+
+    private var carteDetails: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Label("Note (facultatif)", systemImage: "square.and.pencil")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.secondary)
+
+            TextField("Exemple : pain + lait", text: $note)
+                .font(.body)
+                .padding(12)
+                .background(Color(.tertiarySystemFill), in: .rect(cornerRadius: 12))
+
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(suggestions, id: \.self) { suggestion in
+                        BoutonPuce(titre: suggestion, couleur: .secondary) {
+                            note = note.isEmpty ? suggestion : "\(note) + \(suggestion.lowercased())"
+                        }
+                    }
+                }
+            }
+            .scrollClipDisabled()
+
+            Divider()
+
+            DatePicker(selection: $date) {
+                Label("Date", systemImage: "calendar")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .padding(18)
+        .background(Color.fondCarte, in: .rect(cornerRadius: 24))
+    }
+
+    // MARK: - Validation
+
+    private var boutonValider: some View {
+        Button(action: valider) {
+            Label(montantValide ? "Valider \(montant?.mru ?? "")" : "Valider", systemImage: "checkmark")
+                .font(.headline)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 14)
+        }
+        .buttonStyle(.borderedProminent)
+        .buttonBorderShape(.roundedRectangle(radius: 18))
+        .tint(type.couleur)
+        .disabled(!montantValide)
+        .padding(.horizontal)
+        .padding(.top, 10)
+        .padding(.bottom, 8)
+        // Fond plein : le contenu ne transparaît pas sous le bouton
+        .background(Color(.systemGroupedBackground))
+    }
+
+    /// Ajoute un montant rapide au montant déjà saisi.
+    private func ajouter(_ valeur: Double) {
+        let total = (montant ?? 0) + valeur
+        montantTexte = total.rounded() == total ? String(Int(total)) : String(total)
     }
 
     private func valider() {

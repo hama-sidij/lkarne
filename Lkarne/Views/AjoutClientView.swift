@@ -17,6 +17,14 @@ struct AjoutClientView: View {
     var body: some View {
         NavigationStack {
             Form {
+                // Aperçu de l'avatar du client
+                Section {
+                    Avatar(nom: nomPropre, taille: 64)
+                        .frame(maxWidth: .infinity)
+                        .animation(.snappy, value: nomPropre)
+                }
+                .listRowBackground(Color.clear)
+
                 Section {
                     TextField("Nom du client", text: $nom)
                         .textContentType(.name)

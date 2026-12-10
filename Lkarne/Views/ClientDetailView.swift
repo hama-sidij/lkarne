@@ -1,7 +1,7 @@
 import SwiftUI
 import SwiftData
 
-/// Fiche d'un client : solde, boutons Dette / Paiement et historique.
+/// Fiche d'un client : solde, boutons Dette / Paiement, contact et historique par jour.
 struct ClientDetailView: View {
     @Environment(\.modelContext) private var contexte
     let client: Client
@@ -9,9 +9,13 @@ struct ClientDetailView: View {
     /// Type de mouvement en cours d'ajout (ouvre la feuille).
     @State private var typeAjout: TypeMouvement?
 
-    /// Historique du plus récent au plus ancien.
-    private var historique: [Mouvement] {
-        client.mouvements.sorted { $0.date > $1.date }
+    /// Historique regroupé par jour, du plus récent au plus ancien.
+    private var jours: [(jour: Date, mouvements: [Mouvement])] {
+        let calendrier = Calendar.current
+        let groupes = Dictionary(grouping: client.mouvements) { calendrier.startOfDay(for: $0.date) }
+        return groupes
+            .map { (jour: $0.key, mouvements: $0.value.sorted { $0.date > $1.date }) }
+            .sorted { $0.jour > $1.jour }
     }
 
     var body: some View {
@@ -22,18 +26,28 @@ struct ClientDetailView: View {
             .listRowBackground(Color.clear)
             .listRowInsets(EdgeInsets())
 
-            Section("Historique") {
-                if historique.isEmpty {
-                    Text("Aucune dette ni paiement pour l'instant.")
-                        .foregroundStyle(.secondary)
-                } else {
-                    ForEach(historique) { mouvement in
-                        LigneMouvement(mouvement: mouvement)
+            if client.mouvements.isEmpty {
+                Section {
+                    CarteVide(icone: "text.book.closed", texte: "Aucune dette ni paiement pour l'instant. Utilisez les boutons ci-dessus.")
+                }
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets())
+            } else {
+                ForEach(jours, id: \.jour) { groupe in
+                    Section {
+                        ForEach(groupe.mouvements) { mouvement in
+                            LigneMouvement(mouvement: mouvement, heureSeule: true)
+                        }
+                        .onDelete { positions in
+                            supprimer(positions.map { groupe.mouvements[$0] })
+                        }
+                    } header: {
+                        Text(groupe.jour.libelleJour)
                     }
-                    .onDelete(perform: supprimer)
                 }
             }
         }
+        .listSectionSpacing(.compact)
         .navigationTitle(client.nom)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -52,43 +66,80 @@ struct ClientDetailView: View {
         .sheet(item: $typeAjout) { type in
             AjoutMouvementView(client: client, type: type)
         }
+        // Petite vibration quand un mouvement est ajouté
+        .sensoryFeedback(trigger: client.mouvements.count) { ancien, nouveau in
+            nouveau > ancien ? .success : nil
+        }
     }
 
-    /// Message envoyé par WhatsApp, SMS… via la feuille de partage.
-    private var messageRappel: String {
-        "Salam \(client.nom), votre solde à la boutique est de \(client.solde.mru). Merci !"
-    }
+    // MARK: - En-tête
 
-    /// Grand solde et les deux gros boutons d'action.
     private var enTete: some View {
-        VStack(spacing: 16) {
-            VStack(spacing: 4) {
-                Text(libelleSolde)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                Text(abs(client.solde).mru)
-                    .font(.system(size: 44, weight: .bold, design: .rounded).monospacedDigit())
-                    .foregroundStyle(client.solde > 0 ? .red : .green)
-                    .minimumScaleFactor(0.5)
-                    .lineLimit(1)
+        VStack(spacing: 18) {
+            VStack(spacing: 8) {
+                Avatar(nom: client.nom, taille: 76)
+                    .shadow(color: .black.opacity(0.12), radius: 8, y: 4)
+                Text(client.nom)
+                    .font(.title2.weight(.bold))
+                    .multilineTextAlignment(.center)
                 if !client.telephone.isEmpty {
-                    Label(client.telephone, systemImage: "phone")
-                        .font(.footnote)
+                    Text(client.telephone)
+                        .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
             }
 
+            carteSolde
+
             HStack(spacing: 12) {
-                BoutonAction(titre: "+ Dette", couleur: .red) {
+                BoutonAction(titre: "Dette", icone: "plus", couleur: .dette) {
                     typeAjout = .dette
                 }
-                BoutonAction(titre: "− Paiement", couleur: .green) {
+                BoutonAction(titre: "Paiement", icone: "minus", couleur: .paiement) {
                     typeAjout = .paiement
+                }
+            }
+
+            if !client.telephone.isEmpty {
+                HStack(spacing: 12) {
+                    if let appel = URL(string: "tel:\(client.telephone.filter(\.isNumber))") {
+                        BoutonContact(titre: "Appeler", icone: "phone.fill", destination: appel)
+                    }
+                    if client.solde > 0, let whatsapp = lienWhatsApp {
+                        BoutonContact(titre: "WhatsApp", icone: "message.fill", destination: whatsapp)
+                    }
                 }
             }
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 12)
+        .padding(.top, 8)
+        .padding(.bottom, 12)
+    }
+
+    /// Grande carte colorée avec le solde.
+    private var carteSolde: some View {
+        VStack(spacing: 6) {
+            Text(libelleSolde)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.white.opacity(0.9))
+            Text(abs(client.solde).mru)
+                .font(.system(size: 42, weight: .bold, design: .rounded).monospacedDigit())
+                .foregroundStyle(.white)
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
+                .contentTransition(.numericText())
+            HStack(spacing: 16) {
+                Label(client.totalDettes.mru, systemImage: "arrow.up.right")
+                Label(client.totalPaiements.mru, systemImage: "arrow.down.left")
+            }
+            .font(.caption.weight(.medium).monospacedDigit())
+            .foregroundStyle(.white.opacity(0.85))
+        }
+        .padding(.vertical, 20)
+        .padding(.horizontal)
+        .frame(maxWidth: .infinity)
+        .background(client.couleurSolde.gradient, in: .rect(cornerRadius: 24))
+        .animation(.snappy, value: client.solde)
     }
 
     private var libelleSolde: String {
@@ -97,8 +148,22 @@ struct ClientDetailView: View {
         return "Ne doit rien"
     }
 
-    private func supprimer(_ positions: IndexSet) {
-        let aSupprimer = positions.map { historique[$0] }
+    // MARK: - Rappel
+
+    /// Message envoyé par WhatsApp, SMS… via la feuille de partage.
+    private var messageRappel: String {
+        "Salam \(client.nom), votre solde à la boutique est de \(client.solde.mru). Merci !"
+    }
+
+    /// Ouvre directement la conversation WhatsApp du client avec le rappel.
+    private var lienWhatsApp: URL? {
+        guard let numero = client.numeroInternational else { return nil }
+        var composants = URLComponents(string: "https://wa.me/\(numero)")
+        composants?.queryItems = [URLQueryItem(name: "text", value: messageRappel)]
+        return composants?.url
+    }
+
+    private func supprimer(_ aSupprimer: [Mouvement]) {
         for mouvement in aSupprimer {
             client.mouvements.removeAll { $0 == mouvement }
             contexte.delete(mouvement)
@@ -109,52 +174,40 @@ struct ClientDetailView: View {
 /// Gros bouton coloré de la fiche client.
 private struct BoutonAction: View {
     let titre: String
+    let icone: String
     let couleur: Color
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
-            Text(titre)
-                .font(.title3.weight(.bold))
+            Label(titre, systemImage: icone)
+                .font(.headline)
+                .foregroundStyle(.white)
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, 14)
+                .padding(.vertical, 12)
         }
         .buttonStyle(.borderedProminent)
         .tint(couleur)
-        .buttonBorderShape(.roundedRectangle(radius: 14))
+        .buttonBorderShape(.roundedRectangle(radius: 16))
     }
 }
 
-/// Une ligne de l'historique : icône, note, date et montant.
-struct LigneMouvement: View {
-    let mouvement: Mouvement
-
-    private var estDette: Bool { mouvement.type == .dette }
+/// Bouton secondaire pour appeler ou écrire au client.
+private struct BoutonContact: View {
+    let titre: String
+    let icone: String
+    let destination: URL
 
     var body: some View {
-        HStack(spacing: 12) {
-            Image(systemName: estDette ? "cart.fill" : "banknote.fill")
-                .font(.title3)
-                .foregroundStyle(.white)
-                .frame(width: 38, height: 38)
-                .background(estDette ? Color.red : Color.green, in: .circle)
-
-            VStack(alignment: .leading, spacing: 2) {
-                Text(mouvement.note.isEmpty ? (estDette ? "Dette" : "Paiement") : mouvement.note)
-                    .font(.body)
-                    .lineLimit(2)
-                // Format lié à la langue de l'app (24 h, en français)
-                Text(mouvement.date, format: .dateTime.day().month(.abbreviated).year().hour().minute())
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-
-            Spacer()
-
-            Text((estDette ? "+" : "−") + mouvement.montant.mru)
-                .font(.callout.weight(.semibold).monospacedDigit())
-                .foregroundStyle(estDette ? .red : .green)
+        Link(destination: destination) {
+            Label(titre, systemImage: icone)
+                .font(.subheadline.weight(.semibold))
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 6)
         }
+        .buttonStyle(.bordered)
+        .tint(.lkVert)
+        .buttonBorderShape(.roundedRectangle(radius: 14))
     }
 }
 

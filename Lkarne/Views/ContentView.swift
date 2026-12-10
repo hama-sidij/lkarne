@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Barre d'onglets principale : Accueil et Clients.
+/// Barre d'onglets principale : Accueil, Clients et Activité.
 struct ContentView: View {
     var body: some View {
         TabView {
@@ -10,7 +10,11 @@ struct ContentView: View {
             Tab("Clients", systemImage: "person.2.fill") {
                 ClientsListView()
             }
+            Tab("Activité", systemImage: "clock.arrow.circlepath") {
+                ActiviteView()
+            }
         }
+        .tint(.lkVert)
     }
 }
 

@@ -26,7 +26,8 @@ enum DonneesExemple {
         return client
     }
 
-    private static func remplir(_ contexte: ModelContext) {
+    /// Ajoute les clients d'exemple dans un contexte.
+    static func remplir(_ contexte: ModelContext) {
         let jour: TimeInterval = 86_400
         let exemples: [(String, String, [(Double, String, TimeInterval, TypeMouvement)])] = [
             ("Ahmed Salem", "22 45 67 89", [

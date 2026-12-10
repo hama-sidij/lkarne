@@ -51,6 +51,13 @@ struct ClientsListView: View {
 
     private var liste: some View {
         List {
+            if recherche.isEmpty {
+                Section {
+                    resume
+                }
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
+            }
             ForEach(clientsFiltres) { client in
                 NavigationLink(value: client) {
                     LigneClient(client: client)
@@ -66,10 +73,32 @@ struct ClientsListView: View {
         }
     }
 
+    /// Bandeau : nombre de clients qui doivent et total dû.
+    private var resume: some View {
+        let debiteurs = clients.filter { $0.solde > 0 }
+        let total = debiteurs.reduce(0) { $0 + $1.solde }
+        return HStack(spacing: 12) {
+            Image(systemName: "person.crop.circle.badge.exclamationmark")
+                .font(.title2)
+                .foregroundStyle(Color.dette)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("\(debiteurs.count) sur \(clients.count) doivent de l'argent")
+                    .font(.subheadline.weight(.semibold))
+                Text("Total : \(total.mru)")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+            Spacer()
+        }
+        .padding(14)
+        .background(Color.dette.opacity(0.08), in: .rect(cornerRadius: 16))
+    }
+
     /// Écran affiché tant qu'aucun client n'a été ajouté.
     private var ecranVide: some View {
         ContentUnavailableView {
-            Label("Aucun client", systemImage: "book.closed")
+            Label("Aucun client", systemImage: "book.closed.fill")
+                .foregroundStyle(Color.lkVert)
         } description: {
             Text("Ajoutez vos clients pour noter ce qu'ils achètent à crédit et ce qu'ils remboursent, comme dans votre cahier.")
         } actions: {
@@ -77,6 +106,7 @@ struct ClientsListView: View {
                 afficherAjout = true
             }
             .buttonStyle(.borderedProminent)
+            .controlSize(.large)
         }
     }
 
@@ -85,31 +115,6 @@ struct ClientsListView: View {
         for client in aSupprimer {
             contexte.delete(client)
         }
-    }
-}
-
-/// Une ligne de la liste : nom, téléphone et solde coloré.
-struct LigneClient: View {
-    let client: Client
-
-    var body: some View {
-        HStack {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(client.nom)
-                    .font(.headline)
-                if !client.telephone.isEmpty {
-                    Text(client.telephone)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                }
-            }
-            Spacer()
-            Text(client.solde.mru)
-                .font(.callout.weight(.semibold).monospacedDigit())
-                // Rouge si le client doit, vert sinon
-                .foregroundStyle(client.solde > 0 ? .red : .green)
-        }
-        .padding(.vertical, 2)
     }
 }
 

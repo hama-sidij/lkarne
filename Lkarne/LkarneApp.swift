@@ -4,13 +4,32 @@ import SwiftData
 /// Point d'entrée de L'karne, le carnet de crédit de la boutique.
 @main
 struct LkarneApp: App {
+    /// Données stockées en local sur l'iPhone.
+    let conteneur: ModelContainer
+
+    init() {
+        do {
+            conteneur = try ModelContainer(for: Client.self, Mouvement.self)
+        } catch {
+            fatalError("Impossible d'ouvrir les données : \(error)")
+        }
+        #if DEBUG
+        // Lancement avec l'argument -exemples : remplit l'app si elle est vide (tests)
+        if CommandLine.arguments.contains("-exemples") {
+            let contexte = conteneur.mainContext
+            if (try? contexte.fetchCount(FetchDescriptor<Client>())) == 0 {
+                DonneesExemple.remplir(contexte)
+            }
+        }
+        #endif
+    }
+
     var body: some Scene {
         WindowGroup {
             ContentView()
                 // Dates et nombres toujours en français
                 .environment(\.locale, Locale(identifier: "fr_FR"))
         }
-        // Données stockées en local sur l'iPhone
-        .modelContainer(for: [Client.self, Mouvement.self])
+        .modelContainer(conteneur)
     }
 }
