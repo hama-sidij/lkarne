@@ -5,7 +5,7 @@ struct ContentView: View {
     var body: some View {
         TabView {
             Tab("Accueil", systemImage: "house.fill") {
-                Text("Accueil")
+                AccueilView()
             }
             Tab("Clients", systemImage: "person.2.fill") {
                 ClientsListView()
