@@ -5,7 +5,16 @@ import SwiftData
 struct AccueilView: View {
     @Query private var clients: [Client]
     @Query(sort: \Mouvement.date, order: .reverse) private var mouvements: [Mouvement]
-    @AppStorage(Langue.cleStockage) private var langue: Langue = .systeme
+    @AppStorage(Boutique.cleNom) private var nomBoutique = ""
+    @AppStorage(Boutique.cleDerniereSauvegarde) private var derniereSauvegarde: Double = 0
+    /// Ouvre l'onglet Réglages (rappel de sauvegarde).
+    var ouvrirReglages: () -> Void = {}
+
+    /// Rappel affiché s'il y a des données et pas de sauvegarde depuis une semaine.
+    private var sauvegardeEnRetard: Bool {
+        guard !mouvements.isEmpty else { return false }
+        return Date.now.timeIntervalSince1970 - derniereSauvegarde > 7 * 24 * 3600
+    }
 
     /// Total de ce que les clients doivent (soldes positifs uniquement).
     private var totalDu: Double {
@@ -35,6 +44,10 @@ struct AccueilView: View {
                 VStack(alignment: .leading, spacing: 28) {
                     carteTotal
 
+                    if sauvegardeEnRetard {
+                        rappelSauvegarde
+                    }
+
                     HStack(spacing: 12) {
                         TuileStat(
                             titre: "Récupéré ce mois-ci",
@@ -59,14 +72,9 @@ struct AccueilView: View {
                 .padding(.bottom, 24)
             }
             .background(Color(.systemGroupedBackground))
-            .navigationTitle("L'karne")
+            .navigationTitle(Text(verbatim: nomBoutique.trimmingCharacters(in: .whitespaces).isEmpty ? "L'karne" : nomBoutique))
             .navigationDestination(for: Client.self) { client in
                 ClientDetailView(client: client)
-            }
-            .toolbar {
-                ToolbarItem(placement: .primaryAction) {
-                    menuLangue
-                }
             }
         }
     }
@@ -124,20 +132,33 @@ struct AccueilView: View {
         .padding(.top, 4)
     }
 
-    /// Menu pour choisir la langue de l'app.
-    private var menuLangue: some View {
-        Menu {
-            Picker("Langue", selection: $langue) {
-                ForEach(Langue.allCases) { choix in
-                    Text(verbatim: choix.nom).tag(choix)
+    /// Carte orange : pensez à sauvegarder le carnet.
+    private var rappelSauvegarde: some View {
+        Button(action: ouvrirReglages) {
+            HStack(spacing: 14) {
+                Image(systemName: "exclamationmark.icloud.fill")
+                    .font(.title2)
+                    .foregroundStyle(.white)
+                    .frame(width: 44, height: 44)
+                    .background(Color.orange.gradient, in: .rect(cornerRadius: 12))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Sauvegardez votre carnet")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.primary)
+                    Text("Une copie dans iCloud Drive, au cas où le téléphone casse.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.leading)
                 }
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.forward")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.tertiary)
             }
-        } label: {
-            Label("Langue", systemImage: "globe")
+            .padding(14)
+            .background(Color.fondCarte, in: .rect(cornerRadius: 20))
         }
-        .onChange(of: langue) {
-            langue.appliquerAuSysteme()
-        }
+        .buttonStyle(.plain)
     }
 
     private var sectionDebiteurs: some View {

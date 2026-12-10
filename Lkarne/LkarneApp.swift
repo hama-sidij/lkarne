@@ -8,6 +8,8 @@ struct LkarneApp: App {
     let conteneur: ModelContainer
     /// Langue choisie dans l'app.
     @AppStorage(Langue.cleStockage) private var langue: Langue = .systeme
+    /// L'écran de bienvenue a déjà été vu.
+    @AppStorage(Boutique.cleBienvenue) private var bienvenueVue = false
 
     init() {
         do {
@@ -28,7 +30,13 @@ struct LkarneApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            Group {
+                if bienvenueVue {
+                    ContentView()
+                } else {
+                    BienvenueView()
+                }
+            }
                 // Textes, dates et montants dans la langue choisie, de droite à gauche en arabe
                 .environment(\.locale, langue.locale)
                 .environment(\.layoutDirection, langue.sensEcriture)

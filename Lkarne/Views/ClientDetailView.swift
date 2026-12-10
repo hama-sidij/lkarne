@@ -4,6 +4,7 @@ import SwiftData
 /// Fiche d'un client : solde, boutons Dette / Paiement, contact et historique par jour.
 struct ClientDetailView: View {
     @Environment(\.modelContext) private var contexte
+    @Environment(\.openURL) private var ouvrirURL
     let client: Client
 
     /// Type de mouvement en cours d'ajout (ouvre la feuille).
@@ -51,16 +52,11 @@ struct ClientDetailView: View {
         .navigationTitle(Text(verbatim: client.nom))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            // Rappel visible seulement si le client doit de l'argent
-            if client.solde > 0 {
-                ToolbarItem(placement: .primaryAction) {
-                    ShareLink(
-                        item: messageRappel,
-                        preview: SharePreview("Rappel pour \(client.nom)")
-                    ) {
-                        Label("Envoyer un rappel", systemImage: "bell.badge")
-                    }
+            ToolbarItem(placement: .primaryAction) {
+                Button(action: envoyerReleve) {
+                    Label("Relevé PDF", systemImage: "doc.text")
                 }
+                .disabled(client.mouvements.isEmpty)
             }
         }
         .sheet(item: $typeAjout) { type in
@@ -100,15 +96,21 @@ struct ClientDetailView: View {
                 }
             }
 
-            if !client.telephone.isEmpty {
-                HStack(spacing: 12) {
-                    if let appel = URL(string: "tel:\(client.telephone.chiffresLatins.filter(\.isNumber))") {
-                        BoutonContact(titre: "Appeler", icone: "phone.fill", destination: appel)
-                    }
-                    if client.solde > 0, let whatsapp = lienWhatsApp {
-                        BoutonContact(titre: "WhatsApp", icone: "message.fill", destination: whatsapp)
-                    }
+            // Raccourcis façon fiche Contacts : grisés quand ils ne servent pas
+            HStack(spacing: 10) {
+                let appel = client.telephone.isEmpty ? nil : URL(string: "tel:\(client.telephone.chiffresLatins.filter(\.isNumber))")
+                BoutonRaccourci(titre: "Appeler", icone: "phone.fill", actif: appel != nil) {
+                    if let appel { ouvrirURL(appel) }
                 }
+                BoutonRaccourci(titre: "WhatsApp", icone: "message.fill", actif: client.solde > 0 && lienWhatsApp != nil) {
+                    if let lienWhatsApp { ouvrirURL(lienWhatsApp) }
+                }
+                BoutonRaccourci(titre: "Relevé", icone: "doc.text.fill", actif: !client.mouvements.isEmpty, action: envoyerReleve)
+                ShareLink(item: messageRappel, preview: SharePreview(Text("Rappel pour \(client.nom)"))) {
+                    ContenuRaccourci(titre: "Rappel", icone: "bell.fill", actif: client.solde > 0)
+                }
+                .buttonStyle(.plain)
+                .disabled(client.solde <= 0)
             }
         }
         .frame(maxWidth: .infinity)
@@ -163,6 +165,13 @@ struct ClientDetailView: View {
         return composants?.url
     }
 
+    /// Crée le relevé PDF du client et ouvre le partage (WhatsApp…).
+    private func envoyerReleve() {
+        if let url = try? GenerateurPDF.releve(de: client) {
+            partager(url)
+        }
+    }
+
     private func supprimer(_ aSupprimer: [Mouvement]) {
         for mouvement in aSupprimer {
             client.mouvements.removeAll { $0 == mouvement }
@@ -192,22 +201,43 @@ private struct BoutonAction: View {
     }
 }
 
-/// Bouton secondaire pour appeler ou écrire au client.
-private struct BoutonContact: View {
+/// Raccourci carré (appeler, WhatsApp, relevé, rappel).
+private struct BoutonRaccourci: View {
     let titre: LocalizedStringKey
     let icone: String
-    let destination: URL
+    let actif: Bool
+    let action: () -> Void
 
     var body: some View {
-        Link(destination: destination) {
-            Label(titre, systemImage: icone)
-                .font(.subheadline.weight(.semibold))
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 6)
+        Button(action: action) {
+            ContenuRaccourci(titre: titre, icone: icone, actif: actif)
         }
-        .buttonStyle(.bordered)
-        .tint(.lkVert)
-        .buttonBorderShape(.roundedRectangle(radius: 14))
+        .buttonStyle(.plain)
+        .disabled(!actif)
+    }
+}
+
+/// Icône et titre d'un raccourci.
+private struct ContenuRaccourci: View {
+    let titre: LocalizedStringKey
+    let icone: String
+    let actif: Bool
+
+    var body: some View {
+        VStack(spacing: 5) {
+            Image(systemName: icone)
+                .font(.system(size: 18, weight: .semibold))
+                .frame(height: 22)
+            Text(titre)
+                .font(.caption.weight(.semibold))
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+        }
+        .foregroundStyle(actif ? Color.lkVert : Color.secondary.opacity(0.5))
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 11)
+        .background(Color.fondCarte, in: .rect(cornerRadius: 16))
+        .contentShape(.rect)
     }
 }
 

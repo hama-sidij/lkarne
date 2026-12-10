@@ -1,0 +1,330 @@
+import SwiftUI
+import SwiftData
+
+/// Onglet Réglages : boutique, sauvegarde iCloud, exports et langue.
+struct ReglagesView: View {
+    @Environment(\.modelContext) private var contexte
+    @Query private var clients: [Client]
+    @Query private var mouvements: [Mouvement]
+
+    @AppStorage(Boutique.cleNom) private var nomBoutique = ""
+    @AppStorage(Boutique.cleTelephone) private var telephoneBoutique = ""
+    @AppStorage(Boutique.cleDerniereSauvegarde) private var derniereSauvegarde: Double = 0
+    @AppStorage(Langue.cleStockage) private var langue: Langue = .systeme
+
+    // Sauvegarde dans iCloud Drive
+    @State private var documentSauvegarde: DocumentExport?
+    @State private var choixDossierOuvert = false
+    // Restauration
+    @State private var choixFichierOuvert = false
+    @State private var sauvegardeARestaurer: Sauvegarde?
+    // Messages
+    @State private var message: Message?
+
+    var body: some View {
+        NavigationStack {
+            List {
+                enTete
+                sectionBoutique
+                sectionSauvegarde
+                sectionExports
+                sectionLangue
+                sectionAPropos
+            }
+            .navigationTitle("Réglages")
+            // Enregistrer la sauvegarde là où l'utilisateur veut (iCloud Drive conseillé)
+            .fileExporter(
+                isPresented: $choixDossierOuvert,
+                document: documentSauvegarde,
+                contentType: .json,
+                defaultFilename: FichierExport.nom("Lkarne-" + String.local("sauvegarde"), extension: "json")
+            ) { resultat in
+                switch resultat {
+                case .success:
+                    sauvegardeReussie()
+                case .failure(let erreur):
+                    message = Message(titre: String.local("Sauvegarde impossible"), texte: erreur.localizedDescription)
+                }
+            }
+            // Choisir un fichier de sauvegarde à restaurer
+            .fileImporter(isPresented: $choixFichierOuvert, allowedContentTypes: [.json]) { resultat in
+                ouvrir(resultat)
+            }
+            .alert(
+                "Remplacer le carnet ?",
+                isPresented: Binding(get: { sauvegardeARestaurer != nil }, set: { if !$0 { sauvegardeARestaurer = nil } }),
+                presenting: sauvegardeARestaurer
+            ) { sauvegarde in
+                Button("Remplacer", role: .destructive) {
+                    restaurer(sauvegarde)
+                }
+                Button("Annuler", role: .cancel) {}
+            } message: { sauvegarde in
+                Text("Sauvegarde du \(GenerateurPDF.dateCourte(sauvegarde.dateExport)) : \(sauvegarde.clients.count) clients et \(sauvegarde.nombreMouvements) opérations. Tout ce qui est noté aujourd'hui dans le carnet sera remplacé.")
+            }
+            .alert(
+                message?.titre ?? "",
+                isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } }),
+                presenting: message
+            ) { _ in
+                Button("OK") {}
+            } message: { message in
+                Text(verbatim: message.texte)
+            }
+        }
+    }
+
+    // MARK: - Sections
+
+    private var enTete: some View {
+        Section {
+            HStack(spacing: 14) {
+                Image("Logo")
+                    .resizable()
+                    .frame(width: 60, height: 60)
+                    .clipShape(.rect(cornerRadius: 14))
+                    .shadow(color: .black.opacity(0.12), radius: 6, y: 3)
+                VStack(alignment: .leading, spacing: 3) {
+                    Group {
+                        if nomBoutique.trimmingCharacters(in: .whitespaces).isEmpty {
+                            Text("Ma boutique")
+                        } else {
+                            Text(verbatim: nomBoutique)
+                        }
+                    }
+                    .font(.title3.weight(.bold))
+                    Text("\(clients.count) clients · \(mouvements.count) opérations")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .padding(.vertical, 6)
+        }
+    }
+
+    private var sectionBoutique: some View {
+        Section {
+            LabeledContent {
+                TextField("Ex. : Boutique Salem", text: $nomBoutique)
+                    .multilineTextAlignment(.trailing)
+                    .textInputAutocapitalization(.words)
+            } label: {
+                Label { Text("Nom") } icon: { IconeReglage(nom: "storefront.fill", couleur: .lkVert) }
+            }
+            LabeledContent {
+                TextField("Facultatif", text: $telephoneBoutique)
+                    .multilineTextAlignment(.trailing)
+                    .keyboardType(.phonePad)
+            } label: {
+                Label { Text("Téléphone") } icon: { IconeReglage(nom: "phone.fill", couleur: .green) }
+            }
+        } header: {
+            Text("Boutique")
+        } footer: {
+            Text("Apparaissent en haut des relevés et des rapports PDF.")
+        }
+    }
+
+    private var sectionSauvegarde: some View {
+        Section {
+            etatSauvegarde
+
+            Button {
+                documentSauvegarde = try? DocumentExport(donnees: donneesSauvegarde())
+                choixDossierOuvert = documentSauvegarde != nil
+            } label: {
+                LigneAction(titre: "Enregistrer dans iCloud Drive", icone: "icloud.and.arrow.up.fill", couleur: .blue)
+            }
+
+            Button {
+                envoyerSauvegarde()
+            } label: {
+                LigneAction(titre: "Envoyer une copie", detail: "WhatsApp, e-mail…", icone: "paperplane.fill", couleur: .teal)
+            }
+
+            Button {
+                choixFichierOuvert = true
+            } label: {
+                LigneAction(titre: "Restaurer une sauvegarde", icone: "arrow.counterclockwise", couleur: .orange)
+            }
+        } header: {
+            Text("Sauvegarde")
+        } footer: {
+            Text("Choisissez iCloud Drive : si le téléphone est perdu ou cassé, vous retrouverez le fichier sur le nouveau et vous le restaurerez ici.")
+        }
+    }
+
+    /// Date de la dernière sauvegarde, en orange si elle date de plus d'une semaine.
+    private var etatSauvegarde: some View {
+        let date = derniereSauvegarde > 0 ? Date(timeIntervalSince1970: derniereSauvegarde) : nil
+        let aJour = date.map { Date.now.timeIntervalSince($0) < 7 * 24 * 3600 } ?? false
+        return HStack(spacing: 14) {
+            Image(systemName: aJour ? "checkmark.icloud.fill" : "exclamationmark.icloud.fill")
+                .font(.title2)
+                .foregroundStyle(aJour ? Color.paiement : Color.orange)
+                .frame(width: 34)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(aJour ? "Carnet sauvegardé" : "Pensez à sauvegarder")
+                    .font(.subheadline.weight(.semibold))
+                Group {
+                    if let date {
+                        Text("Dernière sauvegarde : \(date.formatted(.relative(presentation: .named).locale(.app)))")
+                    } else {
+                        Text("Aucune sauvegarde pour l'instant")
+                    }
+                }
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            }
+        }
+        .padding(.vertical, 4)
+    }
+
+    private var sectionExports: some View {
+        Section {
+            Button {
+                exporter { try FichierExport.ecrire(ExportCSV.mouvements(de: clients), nom: FichierExport.nom("Lkarne-" + String.local("operations"), extension: "csv")) }
+            } label: {
+                LigneAction(titre: "Tableau Excel", detail: "Toutes les dettes et tous les paiements", icone: "tablecells.fill", couleur: .green)
+            }
+            Button {
+                exporter { try GenerateurPDF.rapport(clients: clients) }
+            } label: {
+                LigneAction(titre: "Rapport PDF", detail: "Chaque client et son solde", icone: "doc.richtext.fill", couleur: .red)
+            }
+        } header: {
+            Text("Exporter")
+        }
+    }
+
+    private var sectionLangue: some View {
+        Section {
+            Picker(selection: $langue) {
+                ForEach(Langue.allCases) { choix in
+                    Text(verbatim: choix.nom).tag(choix)
+                }
+            } label: {
+                Label { Text("Langue") } icon: { IconeReglage(nom: "globe", couleur: .indigo) }
+            }
+            .onChange(of: langue) {
+                langue.appliquerAuSysteme()
+            }
+        }
+    }
+
+    private var sectionAPropos: some View {
+        Section {
+            LabeledContent {
+                Text(verbatim: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0")
+            } label: {
+                Label { Text("Version") } icon: { IconeReglage(nom: "info", couleur: .gray) }
+            }
+        } footer: {
+            Text("Vos données restent sur votre téléphone. Elles sont aussi incluses dans la sauvegarde iCloud de l'iPhone si elle est activée.")
+        }
+    }
+
+    // MARK: - Actions
+
+    private func donneesSauvegarde() throws -> Data {
+        try Sauvegarde(clients: clients, boutique: nomBoutique).encoder()
+    }
+
+    private func envoyerSauvegarde() {
+        do {
+            let url = try FichierExport.ecrire(donneesSauvegarde(), nom: FichierExport.nom("Lkarne-" + String.local("sauvegarde"), extension: "json"))
+            partager(url) { envoye in
+                if envoye { sauvegardeReussie() }
+            }
+        } catch {
+            message = Message(titre: String.local("Sauvegarde impossible"), texte: error.localizedDescription)
+        }
+    }
+
+    private func exporter(_ creer: () throws -> URL) {
+        do {
+            partager(try creer())
+        } catch {
+            message = Message(titre: String.local("Export impossible"), texte: error.localizedDescription)
+        }
+    }
+
+    private func sauvegardeReussie() {
+        Boutique.noterSauvegarde()
+        message = Message(titre: String.local("Carnet sauvegardé"), texte: String.local("Gardez ce fichier : il permet de tout retrouver sur un autre téléphone."))
+    }
+
+    private func ouvrir(_ resultat: Result<URL, Error>) {
+        do {
+            let url = try resultat.get()
+            let acces = url.startAccessingSecurityScopedResource()
+            defer { if acces { url.stopAccessingSecurityScopedResource() } }
+            sauvegardeARestaurer = try Sauvegarde.lire(Data(contentsOf: url))
+        } catch {
+            message = Message(titre: String.local("Restauration impossible"), texte: error.localizedDescription)
+        }
+    }
+
+    private func restaurer(_ sauvegarde: Sauvegarde) {
+        do {
+            try sauvegarde.restaurer(dans: contexte)
+            if nomBoutique.isEmpty { nomBoutique = sauvegarde.boutique }
+            message = Message(titre: String.local("Carnet restauré"), texte: String.local("\(sauvegarde.clients.count) clients ont été récupérés."))
+        } catch {
+            message = Message(titre: String.local("Restauration impossible"), texte: error.localizedDescription)
+        }
+    }
+}
+
+/// Message d'information ou d'erreur.
+private struct Message {
+    let titre: String
+    let texte: String
+}
+
+/// Petite icône blanche sur carré coloré, comme dans les Réglages d'iOS.
+struct IconeReglage: View {
+    let nom: String
+    let couleur: Color
+
+    var body: some View {
+        Image(systemName: nom)
+            .font(.system(size: 14, weight: .semibold))
+            .foregroundStyle(.white)
+            .frame(width: 29, height: 29)
+            .background(couleur.gradient, in: .rect(cornerRadius: 7))
+    }
+}
+
+/// Ligne-bouton avec icône, titre et explication.
+private struct LigneAction: View {
+    let titre: LocalizedStringKey
+    var detail: LocalizedStringKey?
+    let icone: String
+    let couleur: Color
+
+    var body: some View {
+        HStack(spacing: 14) {
+            IconeReglage(nom: icone, couleur: couleur)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(titre)
+                    .foregroundStyle(Color.primary)
+                if let detail {
+                    Text(detail)
+                        .font(.caption)
+                        .foregroundStyle(Color.secondary)
+                }
+            }
+            Spacer()
+            Image(systemName: "chevron.forward")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(.tertiary)
+        }
+        .contentShape(.rect)
+    }
+}
+
+#Preview {
+    ReglagesView()
+        .modelContainer(DonneesExemple.conteneur())
+}

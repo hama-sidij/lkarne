@@ -1,17 +1,28 @@
 import SwiftUI
 
-/// Barre d'onglets principale : Accueil, Clients et Activité.
+/// Onglets de l'app.
+enum Onglet: String {
+    case accueil, clients, activite, reglages
+}
+
+/// Barre d'onglets principale : Accueil, Clients, Activité et Réglages.
 struct ContentView: View {
+    /// Onglet affiché (gardé quand la langue change et que l'interface se reconstruit).
+    @SceneStorage("onglet") private var onglet: Onglet = .accueil
+
     var body: some View {
-        TabView {
-            Tab("Accueil", systemImage: "house.fill") {
-                AccueilView()
+        TabView(selection: $onglet) {
+            Tab("Accueil", systemImage: "house.fill", value: .accueil) {
+                AccueilView(ouvrirReglages: { onglet = .reglages })
             }
-            Tab("Clients", systemImage: "person.2.fill") {
+            Tab("Clients", systemImage: "person.2.fill", value: .clients) {
                 ClientsListView()
             }
-            Tab("Activité", systemImage: "clock.arrow.circlepath") {
+            Tab("Activité", systemImage: "clock.arrow.circlepath", value: .activite) {
                 ActiviteView()
+            }
+            Tab("Réglages", systemImage: "gearshape.fill", value: .reglages) {
+                ReglagesView()
             }
         }
         .tint(.lkVert)

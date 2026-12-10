@@ -4,6 +4,26 @@
     "%@ · %@": {
       "shouldTranslate": false
     },
+    "%lld clients ont été récupérés.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عدد الزبائن المسترجَعين: %lld"
+          }
+        }
+      }
+    },
+    "%lld clients · %lld opérations": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الزبائن: %1$lld · العمليات: %2$lld"
+          }
+        }
+      }
+    },
     "%lld clients à relancer": {
       "localizations": {
         "ar": {
@@ -154,6 +174,16 @@
         }
       }
     },
+    "Apparaissent en haut des relevés et des rapports PDF.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يظهران في أعلى كشوف الحساب والتقارير بصيغة PDF."
+          }
+        }
+      }
+    },
     "Appeler": {
       "localizations": {
         "ar": {
@@ -214,12 +244,32 @@
         }
       }
     },
+    "Aucune dette ni paiement pour l'instant.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد ديون ولا دفعات حتى الآن."
+          }
+        }
+      }
+    },
     "Aucune dette ni paiement pour l'instant. Utilisez les boutons ci-dessus.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "لا ديون ولا دفعات حتى الآن. استخدم الأزرار أعلاه."
+          }
+        }
+      }
+    },
+    "Aucune sauvegarde pour l'instant": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد نسخة احتياطية حتى الآن"
           }
         }
       }
@@ -244,12 +294,92 @@
         }
       }
     },
+    "Bienvenue sur L'karne": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مرحبًا بك في L'karne"
+          }
+        }
+      }
+    },
+    "Boutique": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الدكان"
+          }
+        }
+      }
+    },
+    "Carnet restauré": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم استرجاع الدفتر"
+          }
+        }
+      }
+    },
+    "Carnet sauvegardé": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم حفظ الدفتر"
+          }
+        }
+      }
+    },
+    "Ce fichier n'est pas une sauvegarde L'karne.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذا الملف ليس نسخة احتياطية من L'karne."
+          }
+        }
+      }
+    },
+    "Chaque client et son solde": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل زبون ورصيده"
+          }
+        }
+      }
+    },
     "Chaque dette et chaque paiement noté dans une fiche client apparaîtra ici.": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "كل دَين وكل دفعة تسجلها في صفحة زبون ستظهر هنا."
+          }
+        }
+      }
+    },
+    "Choisissez iCloud Drive : si le téléphone est perdu ou cassé, vous retrouverez le fichier sur le nouveau et vous le restaurerez ici.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختر iCloud Drive: إذا ضاع الهاتف أو انكسر، ستجد الملف على الهاتف الجديد وتسترجعه من هنا."
+          }
+        }
+      }
+    },
+    "Client": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الزبون"
           }
         }
       }
@@ -264,12 +394,52 @@
         }
       }
     },
+    "Clients qui doivent": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "زبائن عليهم دين"
+          }
+        }
+      }
+    },
+    "Commencer": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ابدأ"
+          }
+        }
+      }
+    },
+    "Créé avec L'karne · le carnet de crédit de la boutique": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أُنشئ بواسطة L'karne · دفتر الكريدي للدكان"
+          }
+        }
+      }
+    },
     "Date": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "التاريخ"
+          }
+        }
+      }
+    },
+    "Dernière sauvegarde : %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آخر نسخة احتياطية: %@"
           }
         }
       }
@@ -294,6 +464,16 @@
         }
       }
     },
+    "Dettes et paiements en deux touches, le solde se calcule tout seul.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الديون والدفعات بلمستين، والرصيد يُحسب تلقائيًا."
+          }
+        }
+      }
+    },
     "Doit à la boutique": {
       "localizations": {
         "ar": {
@@ -304,12 +484,42 @@
         }
       }
     },
-    "Envoyer un rappel": {
+    "Détail": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "إرسال تذكير"
+            "value": "التفاصيل"
+          }
+        }
+      }
+    },
+    "Enregistrer dans iCloud Drive": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حفظ في iCloud Drive"
+          }
+        }
+      }
+    },
+    "Envoyer une copie": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إرسال نسخة"
+          }
+        }
+      }
+    },
+    "Envoyez un rappel ou le relevé PDF au client.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أرسل تذكيرًا أو كشف الحساب PDF إلى الزبون."
           }
         }
       }
@@ -324,12 +534,62 @@
         }
       }
     },
+    "Ex. : Boutique Salem": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مثال: دكان سالم"
+          }
+        }
+      }
+    },
     "Exemple : pain + lait": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "مثال: خبز + حليب"
+          }
+        }
+      }
+    },
+    "Export impossible": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر التصدير"
+          }
+        }
+      }
+    },
+    "Exporter": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تصدير"
+          }
+        }
+      }
+    },
+    "Facultatif": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختياري"
+          }
+        }
+      }
+    },
+    "Facultatif : il apparaîtra sur les relevés envoyés aux clients.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختياري: سيظهر على كشوف الحساب المرسلة إلى الزبائن."
           }
         }
       }
@@ -344,12 +604,32 @@
         }
       }
     },
+    "Gardez ce fichier : il permet de tout retrouver sur un autre téléphone.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "احتفظ بهذا الملف: يمكّنك من استرجاع كل شيء على هاتف آخر."
+          }
+        }
+      }
+    },
     "Gaz": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "غاز"
+          }
+        }
+      }
+    },
+    "Heure": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الساعة"
           }
         }
       }
@@ -414,6 +694,16 @@
         }
       }
     },
+    "Le carnet de crédit de votre boutique, toujours dans votre poche.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دفتر الكريدي لدكانك، دائمًا في جيبك."
+          }
+        }
+      }
+    },
     "Les dettes et paiements apparaîtront ici.": {
       "localizations": {
         "ar": {
@@ -434,6 +724,16 @@
         }
       }
     },
+    "Ma boutique": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "دكاني"
+          }
+        }
+      }
+    },
     "Masrvi": {
       "localizations": {
         "ar": {
@@ -444,12 +744,52 @@
         }
       }
     },
+    "Montant (MRU)": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المبلغ (أوقية)"
+          }
+        }
+      }
+    },
     "Ne doit rien": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "ليس عليه شيء"
+          }
+        }
+      }
+    },
+    "Ne perdez rien": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا تفقد شيئًا"
+          }
+        }
+      }
+    },
+    "Nom": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاسم"
+          }
+        }
+      }
+    },
+    "Nom de votre boutique": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اسم دكانك"
           }
         }
       }
@@ -474,12 +814,32 @@
         }
       }
     },
+    "Note": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ملاحظة"
+          }
+        }
+      }
+    },
     "Note (facultatif)": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "ملاحظة (اختياري)"
+          }
+        }
+      }
+    },
+    "Notez chaque crédit": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سجّل كل كريدي"
           }
         }
       }
@@ -514,12 +874,32 @@
         }
       }
     },
+    "OK": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حسنًا"
+          }
+        }
+      }
+    },
     "On vous doit": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "لك عند الزبائن"
+          }
+        }
+      }
+    },
+    "Page %lld sur %lld": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صفحة %1$lld من %2$lld"
           }
         }
       }
@@ -574,6 +954,16 @@
         }
       }
     },
+    "Pensez à sauvegarder": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا تنسَ الحفظ"
+          }
+        }
+      }
+    },
     "Personne ne vous doit d'argent pour l'instant.": {
       "localizations": {
         "ar": {
@@ -604,6 +994,16 @@
         }
       }
     },
+    "Rappel": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تذكير"
+          }
+        }
+      }
+    },
     "Rappel pour %@": {
       "localizations": {
         "ar": {
@@ -614,12 +1014,132 @@
         }
       }
     },
+    "Rapport PDF": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تقرير PDF"
+          }
+        }
+      }
+    },
+    "Rapport du carnet": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تقرير الدفتر"
+          }
+        }
+      }
+    },
+    "Relancez sur WhatsApp": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ذكّر زبائنك عبر واتساب"
+          }
+        }
+      }
+    },
+    "Releve": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كشف"
+          }
+        }
+      }
+    },
+    "Relevé": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كشف"
+          }
+        }
+      }
+    },
+    "Relevé PDF": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كشف PDF"
+          }
+        }
+      }
+    },
+    "Relevé de compte": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كشف حساب"
+          }
+        }
+      }
+    },
     "Remboursé par %@": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "سدَّده %@"
+          }
+        }
+      }
+    },
+    "Remplacer": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استبدال"
+          }
+        }
+      }
+    },
+    "Remplacer le carnet ?": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استبدال الدفتر؟"
+          }
+        }
+      }
+    },
+    "Restauration impossible": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر الاسترجاع"
+          }
+        }
+      }
+    },
+    "Restaurer une sauvegarde": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استرجاع نسخة احتياطية"
+          }
+        }
+      }
+    },
+    "Reste à payer": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المتبقي للدفع"
           }
         }
       }
@@ -644,12 +1164,72 @@
         }
       }
     },
+    "Réglages": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإعدادات"
+          }
+        }
+      }
+    },
     "Salam %@, votre solde à la boutique est de %@. Merci !": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "السلام عليكم %1$@، رصيدك في الدكان هو %2$@. شكرًا!"
+          }
+        }
+      }
+    },
+    "Sauvegarde": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النسخ الاحتياطي"
+          }
+        }
+      }
+    },
+    "Sauvegarde du %@ : %lld clients et %lld opérations. Tout ce qui est noté aujourd'hui dans le carnet sera remplacé.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نسخة %1$@: الزبائن: %2$lld، العمليات: %3$lld. سيتم استبدال كل ما هو مسجّل الآن في الدفتر."
+          }
+        }
+      }
+    },
+    "Sauvegarde impossible": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر الحفظ"
+          }
+        }
+      }
+    },
+    "Sauvegardez le carnet dans iCloud Drive et restaurez-le sur un autre téléphone.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "احفظ الدفتر في iCloud Drive واسترجعه على هاتف آخر."
+          }
+        }
+      }
+    },
+    "Sauvegardez votre carnet": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "احفظ نسخة من دفترك"
           }
         }
       }
@@ -674,6 +1254,16 @@
         }
       }
     },
+    "Solde": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الرصيد"
+          }
+        }
+      }
+    },
     "Solde actuel : %@": {
       "localizations": {
         "ar": {
@@ -690,6 +1280,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "سكر"
+          }
+        }
+      }
+    },
+    "Tableau Excel": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جدول Excel"
           }
         }
       }
@@ -724,6 +1324,26 @@
         }
       }
     },
+    "Total des dettes": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مجموع الديون"
+          }
+        }
+      }
+    },
+    "Total des paiements": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مجموع الدفعات"
+          }
+        }
+      }
+    },
     "Tout": {
       "localizations": {
         "ar": {
@@ -734,12 +1354,52 @@
         }
       }
     },
+    "Toutes les dettes et tous les paiements": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل الديون وكل الدفعات"
+          }
+        }
+      }
+    },
+    "Type": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النوع"
+          }
+        }
+      }
+    },
+    "Téléphone": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الهاتف"
+          }
+        }
+      }
+    },
     "Téléphone (facultatif)": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "الهاتف (اختياري)"
+          }
+        }
+      }
+    },
+    "Une copie dans iCloud Drive, au cas où le téléphone casse.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نسخة في iCloud Drive، تحسّبًا لانكسار الهاتف."
           }
         }
       }
@@ -764,12 +1424,61 @@
         }
       }
     },
+    "Version": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإصدار"
+          }
+        }
+      }
+    },
+    "Vos données restent sur votre téléphone. Elles sont aussi incluses dans la sauvegarde iCloud de l'iPhone si elle est activée.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بياناتك تبقى على هاتفك، وتُضمَّن أيضًا في نسخة iCloud الاحتياطية للآيفون إذا كانت مفعّلة."
+          }
+        }
+      }
+    },
     "WhatsApp": {
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "واتساب"
+          }
+        }
+      }
+    },
+    "WhatsApp, e-mail…": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "واتساب، بريد إلكتروني…"
+          }
+        }
+      }
+    },
+    "operations": {
+      "shouldTranslate": false
+    },
+    "rapport": {
+      "shouldTranslate": false
+    },
+    "sauvegarde": {
+      "shouldTranslate": false
+    },
+    "Édité le %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "صدر بتاريخ %@"
           }
         }
       }

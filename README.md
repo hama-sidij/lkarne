@@ -12,7 +12,11 @@ Tout reste sur l'iPhone : pas de serveur, pas de compte, pas de connexion Intern
 - **Fiche client** : grand solde coloré, boutons **Dette** et **Paiement**, boutons **Appeler** et **WhatsApp**, historique regroupé par jour.
 - **Ajout d'une dette ou d'un paiement** : grand montant, montants rapides (+100, +500, +1 000…), suggestions de note (Pain, Lait, Riz… ou Bankily, Masrvi, Sedad pour les paiements), date.
 - **Activité** : toutes les dettes et tous les paiements jour par jour, avec les totaux du jour et un filtre.
-- **Langue** : bouton 🌐 sur l'accueil pour choisir Français, العربية ou la langue du téléphone ; le changement est immédiat.
+- **Bienvenue** : au premier lancement, choix de la langue et du nom de la boutique.
+- **Relevé PDF par client** : bouton « Relevé » de la fiche, tableau daté avec le solde ligne par ligne, à envoyer sur WhatsApp.
+- **Réglages** : nom et téléphone de la boutique (affichés sur les PDF), langue (Français, العربية ou celle du téléphone, changement immédiat).
+- **Sauvegarde** : copie complète du carnet enregistrée dans iCloud Drive (ou envoyée par WhatsApp, e-mail…), restauration sur un autre téléphone, rappel sur l'accueil après 7 jours sans sauvegarde.
+- **Exports** : tableau Excel (CSV) de toutes les opérations et rapport PDF de tous les clients.
 - **Rappel** : message au client par WhatsApp (conversation ouverte directement) ou par la feuille de partage :
   « Salam Ahmed, votre solde à la boutique est de 2 350 MRU. Merci ! »
 
@@ -25,7 +29,7 @@ Tout reste sur l'iPhone : pas de serveur, pas de compte, pas de connexion Intern
 ```
 Lkarne/
 ├── LkarneApp.swift          Point d'entrée et conteneur SwiftData
-├── Models/                  Client, Mouvement, format MRU, langue, données d'exemple
+├── Models/                  Client, Mouvement, format MRU, langue, boutique, sauvegarde, export CSV, données d'exemple
 ├── Localizable.xcstrings    Traductions français → arabe
 ├── Views/                   Accueil, Clients, Activité, fiche client, feuilles d'ajout, composants
 └── Assets.xcassets          Icône et couleur d'accent
@@ -33,6 +37,33 @@ Outils/GenererIcone.swift    Dessine l'icône de l'app (carnet + pièce au crois
 ```
 
 En mode Debug, lancer l'app avec l'argument `-exemples` la remplit de clients fictifs si elle est vide (pratique pour tester le design).
+
+## Format de sauvegarde
+
+Le fichier `Lkarne-sauvegarde-AAAA-MM-JJ.json` est du JSON simple (dates ISO 8601), pensé pour être relu par la future version Android :
+
+```json
+{
+  "format": "lkarne-sauvegarde",
+  "version": 1,
+  "dateExport": "2026-12-10T12:32:00Z",
+  "boutique": "Boutique Salem",
+  "clients": [
+    {
+      "id": "UUID",
+      "nom": "Ahmed Salem",
+      "telephone": "22 45 67 89",
+      "dateCreation": "2026-11-28T09:00:00Z",
+      "mouvements": [
+        { "id": "UUID", "type": "dette", "montant": 2350, "note": "Huile + sucre + thé", "date": "2026-12-09T03:36:00Z" },
+        { "id": "UUID", "type": "paiement", "montant": 1000, "note": "", "date": "2026-12-08T03:36:00Z" }
+      ]
+    }
+  ]
+}
+```
+
+`type` vaut `dette` ou `paiement` ; le solde d'un client = somme des dettes − somme des paiements. La restauration remplace tout le carnet.
 
 ## Lancer le projet
 
