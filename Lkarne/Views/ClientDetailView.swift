@@ -36,6 +36,9 @@ struct ClientDetailView: View {
         }
         .navigationTitle(client.nom)
         .navigationBarTitleDisplayMode(.inline)
+        .sheet(item: $typeAjout) { type in
+            AjoutMouvementView(client: client, type: type)
+        }
     }
 
     /// Grand solde et les deux gros boutons d'action.
