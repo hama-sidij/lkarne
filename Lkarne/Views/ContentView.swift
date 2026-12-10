@@ -8,7 +8,7 @@ struct ContentView: View {
                 Text("Accueil")
             }
             Tab("Clients", systemImage: "person.2.fill") {
-                Text("Clients")
+                ClientsListView()
             }
         }
     }
@@ -16,4 +16,5 @@ struct ContentView: View {
 
 #Preview {
     ContentView()
+        .modelContainer(DonneesExemple.conteneur())
 }
