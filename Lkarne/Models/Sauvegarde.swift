@@ -1,5 +1,11 @@
 import Foundation
 import SwiftData
+import UniformTypeIdentifiers
+
+extension UTType {
+    /// Fichier de sauvegarde « .lkarne » (du JSON, mais présenté comme un carnet à ouvrir dans l'app).
+    static let carnetLkarne = UTType(exportedAs: "com.hamasidi.lkarne.carnet", conformingTo: .data)
+}
 
 /// Copie complète du carnet au format JSON.
 /// Format simple et documenté (README) pour être relu par une future version Android.

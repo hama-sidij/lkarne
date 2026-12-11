@@ -3,9 +3,10 @@ import Foundation
 /// Fichiers créés pour être partagés (dossier temporaire, vidé à chaque export).
 enum FichierExport {
     /// Écrit les données dans un fichier temporaire et renvoie son adresse.
-    static func ecrire(_ donnees: Data, nom: String) throws -> URL {
+    /// `nouveauLot` vide d'abord les anciens exports ; faux pour ajouter un fichier au même envoi.
+    static func ecrire(_ donnees: Data, nom: String, nouveauLot: Bool = true) throws -> URL {
         let dossier = FileManager.default.temporaryDirectory.appending(path: "Exports", directoryHint: .isDirectory)
-        try? FileManager.default.removeItem(at: dossier)
+        if nouveauLot { try? FileManager.default.removeItem(at: dossier) }
         try FileManager.default.createDirectory(at: dossier, withIntermediateDirectories: true)
         let url = dossier.appending(path: nom)
         try donnees.write(to: url, options: .atomic)

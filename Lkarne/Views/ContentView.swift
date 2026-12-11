@@ -10,6 +10,8 @@ struct ContentView: View {
     /// Onglet affiché (gardé quand la langue change et que l'interface se reconstruit).
     @SceneStorage("onglet") private var onglet: Onglet = .accueil
     @AppStorage(Carnet.cleStockage) private var carnet: Carnet = .clients
+    /// Fichier de sauvegarde reçu : on va dans Réglages pour le restaurer.
+    var fichierRecu: Binding<URL?> = .constant(nil)
 
     var body: some View {
         TabView(selection: $onglet) {
@@ -29,10 +31,13 @@ struct ContentView: View {
                 ActiviteView()
             }
             Tab("Réglages", systemImage: "gearshape.fill", value: .reglages) {
-                ReglagesView()
+                ReglagesView(fichierRecu: fichierRecu)
             }
         }
         .tint(.lkVert)
+        .onChange(of: fichierRecu.wrappedValue, initial: true) {
+            if fichierRecu.wrappedValue != nil { onglet = .reglages }
+        }
     }
 }
 

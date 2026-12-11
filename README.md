@@ -16,7 +16,7 @@ Tout reste sur l'iPhone : pas de serveur, pas de compte, pas de connexion Intern
 - **Bienvenue** : au premier lancement, choix de la langue et du nom de la boutique.
 - **Relevé PDF par client** : bouton « Relevé » de la fiche, tableau daté avec le solde ligne par ligne, à envoyer sur WhatsApp.
 - **Réglages** : nom et téléphone de la boutique (affichés sur les PDF), langue (Français, العربية ou celle du téléphone, changement immédiat).
-- **Sauvegarde** : copie complète du carnet envoyée par WhatsApp, e-mail…, restauration sur un autre téléphone, rappel sur l'accueil après 7 jours sans sauvegarde.
+- **Sauvegarde** : « Envoyer une copie » part en deux fichiers (WhatsApp, e-mail…) : un rapport PDF à lire et le fichier `.lkarne` qui garde tout. Toucher ce fichier l'ouvre dans L'karne et propose la restauration sur un autre téléphone, rappel sur l'accueil après 7 jours sans sauvegarde.
 - **Dettes payées** : les paiements remboursent d'abord les plus anciennes dettes ; chaque dette est marquée « Payé » ou « Reste … », bouton « Tout payé » pour solder le compte.
 - **Plafond de crédit** : montant maximum par client ; jauge sur la fiche, alerte avant de dépasser, badge orange dans la liste et sur l'accueil.
 - **Fournisseurs** : second carnet (onglet Clients → Fournisseurs) pour noter les achats à crédit chez les grossistes et ce qu'on leur rembourse ; total dû affiché sur l'accueil.
@@ -44,7 +44,7 @@ En mode Debug, lancer l'app avec l'argument `-exemples` la remplit de clients fi
 
 ## Format de sauvegarde
 
-Le fichier `Lkarne-sauvegarde-AAAA-MM-JJ.json` est du JSON simple (dates ISO 8601), pensé pour être relu par la future version Android :
+Le fichier `Lkarne-sauvegarde-AAAA-MM-JJ.lkarne` (type `com.hamasidi.lkarne.carnet`, déclaré par l'app) est du JSON simple (dates ISO 8601), pensé pour être relu par la future version Android :
 
 ```json
 {

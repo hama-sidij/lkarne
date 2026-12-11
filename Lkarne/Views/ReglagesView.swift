@@ -4,6 +4,9 @@ import UniformTypeIdentifiers
 
 /// Onglet Réglages : compte, boutique, sauvegarde, exports et langue.
 struct ReglagesView: View {
+    /// Fichier .lkarne ouvert depuis WhatsApp, Fichiers… (proposé à la restauration).
+    var fichierRecu: Binding<URL?> = .constant(nil)
+
     @Environment(\.modelContext) private var contexte
     @Query private var clients: [Client]
     @Query private var mouvements: [Mouvement]
@@ -43,8 +46,13 @@ struct ReglagesView: View {
                 }
             }
             // Choisir un fichier de sauvegarde à restaurer
-            .fileImporter(isPresented: $choixFichierOuvert, allowedContentTypes: [.json]) { resultat in
+            .fileImporter(isPresented: $choixFichierOuvert, allowedContentTypes: [.carnetLkarne, .json]) { resultat in
                 ouvrir(resultat)
+            }
+            .onChange(of: fichierRecu.wrappedValue, initial: true) {
+                guard let url = fichierRecu.wrappedValue else { return }
+                fichierRecu.wrappedValue = nil
+                ouvrirFichier(url)
             }
             .alert(
                 "Remplacer le carnet ?",
@@ -189,7 +197,7 @@ struct ReglagesView: View {
         } header: {
             Text("Sauvegarde")
         } footer: {
-            Text("Envoyez-vous la copie sur WhatsApp ou par e-mail : si le téléphone est perdu ou cassé, ouvrez-la sur le nouveau et restaurez-la ici.")
+            Text("Deux fichiers partent : un PDF à lire et le fichier L'karne qui garde tout. Sur un nouveau téléphone, touchez ce fichier et ouvrez-le avec L'karne.")
         }
     }
 
@@ -271,8 +279,14 @@ struct ReglagesView: View {
 
     private func envoyerSauvegarde() {
         do {
-            let url = try FichierExport.ecrire(donneesSauvegarde(), nom: FichierExport.nom("Lkarne-" + String.local("sauvegarde"), extension: "json"))
-            partager(url) { envoye in
+            // Un PDF lisible par tous, puis le fichier qui permet de tout restaurer
+            let pdf = try GenerateurPDF.rapport(clients: clients.filter { !$0.estFournisseur })
+            let copie = try FichierExport.ecrire(
+                donneesSauvegarde(),
+                nom: FichierExport.nom("Lkarne-" + String.local("sauvegarde"), extension: "lkarne"),
+                nouveauLot: false
+            )
+            partager(pdf, copie) { envoye in
                 if envoye { sauvegardeReussie() }
             }
         } catch {
@@ -295,7 +309,15 @@ struct ReglagesView: View {
 
     private func ouvrir(_ resultat: Result<URL, Error>) {
         do {
-            let url = try resultat.get()
+            ouvrirFichier(try resultat.get())
+        } catch {
+            message = Message(titre: String.local("Restauration impossible"), texte: error.localizedDescription)
+        }
+    }
+
+    /// Lit un fichier de sauvegarde et demande confirmation avant de remplacer le carnet.
+    private func ouvrirFichier(_ url: URL) {
+        do {
             let acces = url.startAccessingSecurityScopedResource()
             defer { if acces { url.stopAccessingSecurityScopedResource() } }
             sauvegardeARestaurer = try Sauvegarde.lire(Data(contentsOf: url))

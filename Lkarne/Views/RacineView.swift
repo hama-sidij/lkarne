@@ -10,6 +10,8 @@ struct RacineView: View {
     /// Gardé hors de la partie reconstruite au changement de langue :
     /// changer de langue ne reverrouille pas l'app.
     @State private var verrouille = Securite.aUnCode
+    /// Sauvegarde .lkarne ouverte depuis une autre app (traitée une fois l'app déverrouillée).
+    @State private var fichierRecu: URL?
 
     var body: some View {
         contenu
@@ -33,6 +35,9 @@ struct RacineView: View {
                 if phase != .active && !verrouille && bienvenueVue && compteVu && Securite.aUnCode {
                     EcranMasque()
                 }
+            }
+            .onOpenURL { url in
+                fichierRecu = url
             }
             .onChange(of: phase) {
                 // L'app repasse au premier plan : on redemande le code
@@ -64,7 +69,11 @@ struct RacineView: View {
                 withAnimation(.smooth) { compteVu = true }
             }
         } else {
-            ContentView()
+            // Rien n'est proposé tant que le code n'a pas été tapé
+            ContentView(fichierRecu: Binding(
+                get: { verrouille ? nil : fichierRecu },
+                set: { fichierRecu = $0 }
+            ))
         }
     }
 }

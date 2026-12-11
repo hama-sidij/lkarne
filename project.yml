@@ -16,6 +16,23 @@ targets:
     platform: iOS
     sources:
       - path: Lkarne
+    # Type de fichier « Carnet L'karne » : s'ouvre dans l'app depuis WhatsApp, Fichiers, Mail…
+    info:
+      path: Lkarne/Info.plist
+      properties:
+        LSSupportsOpeningDocumentsInPlace: false
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: "Carnet L'karne"
+            CFBundleTypeRole: Editor
+            LSHandlerRank: Owner
+            LSItemContentTypes: [com.hamasidi.lkarne.carnet]
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: com.hamasidi.lkarne.carnet
+            UTTypeDescription: "Carnet L'karne"
+            UTTypeConformsTo: [public.data, public.content]
+            UTTypeTagSpecification:
+              public.filename-extension: [lkarne]
+              public.mime-type: [application/x-lkarne]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.hamasidi.lkarne

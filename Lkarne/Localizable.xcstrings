@@ -684,6 +684,16 @@
         }
       }
     },
+    "Deux fichiers partent : un PDF à lire et le fichier L'karne qui garde tout. Sur un nouveau téléphone, touchez ce fichier et ouvrez-le avec L'karne.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُرسل ملفان: ملف PDF للقراءة وملف L'karne الذي يحفظ كل شيء. على هاتف جديد، المس هذا الملف وافتحه بتطبيق L'karne."
+          }
+        }
+      }
+    },
     "Doit à la boutique": {
       "localizations": {
         "ar": {
@@ -770,16 +780,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "أرسل تذكيرًا أو كشف الحساب PDF إلى الزبون."
-          }
-        }
-      }
-    },
-    "Envoyez-vous la copie sur WhatsApp ou par e-mail : si le téléphone est perdu ou cassé, ouvrez-la sur le nouveau et restaurez-la ici.": {
-      "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أرسل النسخة لنفسك عبر واتساب أو البريد الإلكتروني: إذا ضاع الهاتف أو انكسر، افتحها على الهاتف الجديد واسترجعها من هنا."
           }
         }
       }
