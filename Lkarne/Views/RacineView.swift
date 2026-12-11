@@ -28,12 +28,31 @@ struct RacineView: View {
                     .transition(.opacity)
                 }
             }
+            // Sélecteur d'apps, Centre de contrôle… : on cache les soldes
+            .overlay {
+                if phase != .active && !verrouille && bienvenueVue && compteVu && Securite.aUnCode {
+                    EcranMasque()
+                }
+            }
             .onChange(of: phase) {
                 // L'app repasse au premier plan : on redemande le code
                 if phase == .background && Securite.aUnCode {
                     verrouille = true
                 }
             }
+    }
+
+    /// Logo seul, affiché quand l'app n'est pas au premier plan.
+    private struct EcranMasque: View {
+        var body: some View {
+            Image("Logo")
+                .resizable()
+                .frame(width: 88, height: 88)
+                .clipShape(.rect(cornerRadius: 22))
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(Color(.systemGroupedBackground))
+                .ignoresSafeArea()
+        }
     }
 
     @ViewBuilder

@@ -544,6 +544,16 @@
         }
       }
     },
+    "Code faux. Encore %lld essais avant une attente.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رمز خاطئ. بقيت %lld محاولات قبل الانتظار."
+          }
+        }
+      }
+    },
     "Code à l'ouverture": {
       "localizations": {
         "ar": {
@@ -2040,6 +2050,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "ستُحذف كل ديونه ودفعاته. لا يمكن التراجع."
+          }
+        }
+      }
+    },
+    "Trop d'essais. Réessayez dans %@.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "محاولات كثيرة. أعد المحاولة بعد %@."
           }
         }
       }

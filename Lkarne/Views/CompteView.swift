@@ -11,6 +11,8 @@ struct ClavierCode: View {
     var erreurs = 0
     /// Bouton Face ID en bas à gauche (nil = pas de bouton).
     var biometrie: (() -> Void)?
+    /// Pavé grisé (trop d'essais ratés).
+    var desactive = false
     let termine: (String) -> Void
 
     private let lignes = [["1", "2", "3"], ["4", "5", "6"], ["7", "8", "9"]]
@@ -74,6 +76,9 @@ struct ClavierCode: View {
             }
             // Pavé dans le même sens qu'un téléphone, même en arabe
             .environment(\.layoutDirection, .leftToRight)
+            .disabled(desactive)
+            .opacity(desactive ? 0.35 : 1)
+            .animation(.smooth, value: desactive)
         }
     }
 
@@ -113,6 +118,9 @@ struct VerrouillageView: View {
     @AppStorage(Boutique.cleNom) private var nomBoutique = ""
     @State private var code = ""
     @State private var erreurs = 0
+    /// Rafraîchi après chaque échec (lu dans les réglages du téléphone).
+    @State private var bloqueJusqua = Securite.bloqueJusqua
+    @State private var essaisRestants = Securite.essaisRestants
 
     private var biometrieDispo: Bool { faceID && Securite.nomBiometrie != nil }
 
@@ -128,13 +136,19 @@ struct VerrouillageView: View {
                     .font(.headline)
                     .foregroundStyle(.secondary)
             }
-            ClavierCode(
-                titre: Text("Entrez votre code"),
-                code: $code,
-                erreurs: erreurs,
-                biometrie: biometrieDispo ? { Task { await essayerBiometrie() } } : nil,
-                termine: verifier
-            )
+            // Se redessine chaque seconde pour le compte à rebours
+            TimelineView(.periodic(from: .now, by: 1)) { contexte in
+                let restant = bloqueJusqua.map { $0.timeIntervalSince(contexte.date) } ?? 0
+                ClavierCode(
+                    titre: Text("Entrez votre code"),
+                    sousTitre: sousTitre(restant: restant),
+                    code: $code,
+                    erreurs: erreurs,
+                    biometrie: biometrieDispo ? { Task { await essayerBiometrie() } } : nil,
+                    desactive: restant > 0,
+                    termine: verifier
+                )
+            }
             Spacer(minLength: 0)
         }
         .padding()
@@ -147,14 +161,34 @@ struct VerrouillageView: View {
 
     private func essayerBiometrie() async {
         if await Securite.authentifierBiometrie() {
+            Securite.reinitialiserEchecs()
             deverrouiller()
         }
     }
 
+    /// Message sous le titre : attente en cours ou essais restants.
+    private func sousTitre(restant: TimeInterval) -> Text? {
+        if restant > 0 {
+            let secondes = Int(restant.rounded(.up))
+            let duree = String(format: "%d:%02d", secondes / 60, secondes % 60)
+            return Text("Trop d'essais. Réessayez dans \(duree).")
+                .foregroundStyle(Color.dette)
+        }
+        if erreurs > 0 {
+            return Text("Code faux. Encore \(essaisRestants) essais avant une attente.")
+                .foregroundStyle(Color.dette)
+        }
+        return nil
+    }
+
     private func verifier(_ saisi: String) {
         if Securite.verifier(saisi) {
+            Securite.reinitialiserEchecs()
             deverrouiller()
         } else {
+            Securite.noterEchec()
+            bloqueJusqua = Securite.bloqueJusqua
+            essaisRestants = Securite.essaisRestants
             withAnimation(.linear(duration: 0.4)) { erreurs += 1 }
             Task {
                 try? await Task.sleep(for: .milliseconds(350))

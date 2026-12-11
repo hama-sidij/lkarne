@@ -12,7 +12,7 @@ Tout reste sur l'iPhone : pas de serveur, pas de compte, pas de connexion Intern
 - **Fiche client** : grand solde coloré, boutons **Dette** et **Paiement**, boutons **Appeler** et **WhatsApp**, historique regroupé par jour.
 - **Ajout d'une dette ou d'un paiement** : grand montant, montants rapides (+100, +500, +1 000…), suggestions de note (Pain, Lait, Riz… ou Bankily, Masrvi, Sedad pour les paiements), date.
 - **Activité** : toutes les dettes et tous les paiements jour par jour, avec les totaux du jour et un filtre.
-- **Compte** : numéro de téléphone (+222) et code secret à 4 chiffres demandé à chaque ouverture, déverrouillage par Face ID. Le code est gardé chiffré (empreinte SHA-256) dans le trousseau du téléphone ; tout reste sur l'appareil. Vérification du numéro par SMS prévue avec la version Android et la synchronisation (serveur nécessaire).
+- **Compte** : numéro de téléphone (+222) et code secret à 4 chiffres demandé à chaque ouverture, déverrouillage par Face ID. Après 5 codes faux, le pavé se bloque (30 s, puis 1 min, 5 min, 15 min, 1 h), même si on ferme l'app. Dans le sélecteur d'apps, seul le logo apparaît. Le code est gardé chiffré (empreinte SHA-256) dans le trousseau du téléphone ; tout reste sur l'appareil. Vérification du numéro par SMS prévue avec la version Android et la synchronisation (serveur nécessaire).
 - **Bienvenue** : au premier lancement, choix de la langue et du nom de la boutique.
 - **Relevé PDF par client** : bouton « Relevé » de la fiche, tableau daté avec le solde ligne par ligne, à envoyer sur WhatsApp.
 - **Réglages** : nom et téléphone de la boutique (affichés sur les PDF), langue (Français, العربية ou celle du téléphone, changement immédiat).
