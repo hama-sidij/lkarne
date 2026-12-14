@@ -5,6 +5,10 @@ Le boutiquier y note ce que ses clients achètent à crédit (dettes) et ce qu'i
 
 Tout reste sur l'iPhone : pas de serveur, pas de compte, pas de connexion Internet nécessaire.
 
+![L'karne : accueil, clients et activité](docs/apercu.png)
+
+![L'karne en français et en arabe](docs/apercu-arabe.png)
+
 ## Fonctionnalités
 
 - **Accueil** : grande carte « On vous doit », deux gros boutons **Nouvelle dette** et **Paiement reçu** (on choisit le client puis le montant, sans chercher sa fiche), clients à relancer, ce que vous avez récupéré ce mois-ci, nombre de clients, les 5 plus gros débiteurs et l'activité récente.
